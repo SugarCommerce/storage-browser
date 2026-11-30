@@ -16,6 +16,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\StorageBrowser\Cli;
 
+use SugarCommerce\S3\Address;
+
 /**
  * Class Plan
  */
@@ -110,12 +112,12 @@ class Plan {
 		$held        = $this->paths( $existing );
 
 		foreach ( $incoming as $file ) {
-			if ( in_array( Path::normalize( $file['path'] ), $held, true ) ) {
+			if ( in_array( Address::bare( $file['path'] ), $held, true ) ) {
 				$this->skipped[] = $file;
 				continue;
 			}
 
-			$held[]        = Path::normalize( $file['path'] );
+			$held[]        = Address::bare( $file['path'] );
 			$this->files[] = $file;
 			$this->added[] = $file;
 		}
@@ -161,7 +163,7 @@ class Plan {
 			$claimed[ $match ] = true;
 			$this->files[]     = $file;
 
-			if ( Path::normalize( $existing[ $match ]['path'] ) === Path::normalize( $file['path'] ) ) {
+			if ( Address::bare( $existing[ $match ]['path'] ) === Address::bare( $file['path'] ) ) {
 				$this->skipped[] = $file;
 				continue;
 			}
@@ -193,7 +195,7 @@ class Plan {
 		$held        = $this->paths( $existing );
 
 		foreach ( $incoming as $file ) {
-			if ( in_array( Path::normalize( $file['path'] ), $held, true ) ) {
+			if ( in_array( Address::bare( $file['path'] ), $held, true ) ) {
 				$this->skipped[] = $file;
 				continue;
 			}
@@ -204,7 +206,7 @@ class Plan {
 		$wanted = $this->paths( $incoming );
 
 		foreach ( $existing as $file ) {
-			if ( ! in_array( Path::normalize( $file['path'] ), $wanted, true ) ) {
+			if ( ! in_array( Address::bare( $file['path'] ), $wanted, true ) ) {
 				$this->removed[] = $file;
 			}
 		}
@@ -222,7 +224,7 @@ class Plan {
 		$kept = [];
 
 		foreach ( $files as $file ) {
-			$path = Path::normalize( $file['path'] );
+			$path = Address::bare( $file['path'] );
 
 			if ( isset( $seen[ $path ] ) ) {
 				$this->skipped[] = $file;
@@ -245,7 +247,7 @@ class Plan {
 	 */
 	private function paths( array $files ): array {
 		return array_map(
-			static fn ( array $file ): string => Path::normalize( $file['path'] ),
+			static fn ( array $file ): string => Address::bare( $file['path'] ),
 			$files
 		);
 	}

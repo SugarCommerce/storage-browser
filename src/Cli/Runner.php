@@ -16,6 +16,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\StorageBrowser\Cli;
 
+use SugarCommerce\S3\Address;
 use SugarCommerce\StorageBrowser\Client;
 use SugarCommerce\StorageBrowser\Utils\Parse;
 
@@ -50,7 +51,7 @@ class Runner {
 
 		foreach ( $this->store->all() as $id ) {
 			foreach ( $this->store->files( $id ) as $file ) {
-				$path = Path::normalize( $file['path'] );
+				$path = Address::bare( $file['path'] );
 
 				if ( '' === $path ) {
 					continue;
