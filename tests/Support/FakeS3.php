@@ -64,6 +64,15 @@ final class FakeS3 {
 	public string $cors = '';
 
 	/**
+	 * Whether anybody may read objects with no signature. Off, as a bucket
+	 * should be: a request with neither an Authorization header nor a
+	 * presigned signature is refused (AccessDenied).
+	 *
+	 * @var bool
+	 */
+	public bool $public = false;
+
+	/**
 	 * The clock, for Initiated times.
 	 *
 	 * @var int
@@ -235,6 +244,10 @@ final class FakeS3 {
 
 		if ( 'OPTIONS' === $method ) {
 			return $this->preflight( $headers );
+		}
+
+		if ( ! isset( $headers['authorization'] ) && ! isset( $query['X-Amz-Signature'] ) && ! ( $this->public && in_array( $method, [ 'GET', 'HEAD' ], true ) ) ) {
+			return self::error( 403, 'AccessDenied', 'Access Denied' );
 		}
 
 		$digest = self::digest_problem( $headers, $body );

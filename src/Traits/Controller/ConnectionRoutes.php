@@ -70,7 +70,16 @@ trait ConnectionRoutes {
 		$origin = Origin::current();
 		$steps  = ( new Probe() )->run( $this->client->bucket( $bucket ), '' === $origin ? [] : [ $origin ] );
 		$failed = Probe::failure( $steps );
-		$notes  = array_values( array_filter( array_map( static fn( ProbeStep $step ): string => $step->note, $steps ) ) );
+		// A warning -- a bucket anybody can read -- is said beside the
+		// notes: the bucket works, and it is still something to fix.
+		$notes = array_values(
+			array_filter(
+				array_merge(
+					array_map( static fn( ProbeStep $step ): string => $step->message, Probe::warnings( $steps ) ),
+					array_map( static fn( ProbeStep $step ): string => $step->note, $steps )
+				)
+			)
+		);
 
 		$this->client->cache()->flush_bucket( $bucket );
 

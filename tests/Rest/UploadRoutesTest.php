@@ -17,6 +17,7 @@ use SugarCommerce\StorageBrowser\Rest\Controller;
 use SugarCommerce\S3\Account;
 use SugarCommerce\S3\Bucket;
 use SugarCommerce\S3\Cors\Policy;
+use SugarCommerce\S3\Models\ProbeCheck;
 use SugarCommerce\S3\Multipart;
 use SugarCommerce\StorageBrowser\Tests\Support\FakeHttp;
 use SugarCommerce\StorageBrowser\Tests\Support\FakeS3;
@@ -253,9 +254,23 @@ final class UploadRoutesTest extends TestCase {
 		$answer = $this->answer( $this->controller()->rest_connection_check( $this->request( [] ) ) );
 
 		$this->assertSame( 'ok', $answer['data']['status'] );
-		$this->assertCount( 6, $answer['data']['checks'] );
-		$this->assertTrue( $answer['data']['checks'][5]['ok'] );
+		$this->assertCount( count( ProbeCheck::cases() ), $answer['data']['checks'] );
+		$this->assertTrue( end( $answer['data']['checks'] )['ok'] );
 		$this->assertSame( [], $answer['data']['notes'] );
+	}
+
+	/**
+	 * A bucket anybody can read still passes, and says so in its notes.
+	 */
+	public function test_a_public_bucket_is_said_in_the_notes(): void {
+		( new Bucket( $this->client()->signer(), 'files' ) )->set_cors( Policy::for_browser_uploads( [ 'https://example.test' ] ) );
+		$this->s3->public = true;
+
+		$answer = $this->answer( $this->controller()->rest_connection_check( $this->request( [] ) ) );
+
+		$this->assertSame( 'ok', $answer['data']['status'] );
+		$this->assertCount( 1, $answer['data']['notes'] );
+		$this->assertStringContainsString( 'public', $answer['data']['notes'][0] );
 	}
 
 	/**
