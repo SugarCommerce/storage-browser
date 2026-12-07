@@ -23,6 +23,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\StorageBrowser\Cli;
 
+// phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- A CSV read a row at a time on the command line; WP_Filesystem has no streams.
+
 use InvalidArgumentException;
 
 /**

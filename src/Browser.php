@@ -24,6 +24,8 @@ use SugarCommerce\StorageBrowser\Picker\Picker;
 use SugarCommerce\StorageBrowser\Rest\Controller as RestController;
 use SugarCommerce\StorageBrowser\Traits\Shared\Debug;
 
+defined( 'ABSPATH' ) || exit;
+
 // Load WP_List_Table if not loaded
 if ( ! class_exists( 'WP_List_Table' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
