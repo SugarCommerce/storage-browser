@@ -23,7 +23,10 @@ declare( strict_types=1 );
 namespace SugarCommerce\StorageBrowser\Cli;
 
 /**
- * Interface Files
+ * What a host plugin must be able to do with its own file table for the
+ * CLI commands to work against it.
+ *
+ * @since 1.0.0
  */
 interface Files {
 
@@ -61,6 +64,7 @@ interface Files {
 	 * @param bool $plural Whether the plural form is wanted.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function noun( bool $plural = false ): string;
 
@@ -73,6 +77,7 @@ interface Files {
 	 * @param string $reference Value from the CSV's first column.
 	 *
 	 * @return int Post ID, or 0 when nothing matched.
+	 * @since 1.0.0
 	 */
 	public function locate( string $reference ): int;
 
@@ -82,6 +87,7 @@ interface Files {
 	 * @param int $id Post ID.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function label( int $id ): string;
 
@@ -91,6 +97,7 @@ interface Files {
 	 * @param int $id Post ID.
 	 *
 	 * @return array<int, array{name: string, path: string}>
+	 * @since 1.0.0
 	 */
 	public function files( int $id ): array;
 
@@ -105,6 +112,7 @@ interface Files {
 	 * @param string                                       $mode  One of APPEND, SYNC, REPLACE.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function assign( int $id, array $files, string $mode ): void;
 
@@ -112,6 +120,7 @@ interface Files {
 	 * Every post on the site that holds at least one file.
 	 *
 	 * @return int[] Post IDs.
+	 * @since 1.0.0
 	 */
 	public function all(): array;
 }

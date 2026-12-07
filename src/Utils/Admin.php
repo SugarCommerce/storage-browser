@@ -16,7 +16,10 @@ declare( strict_types=1 );
 namespace SugarCommerce\StorageBrowser\Utils;
 
 /**
- * Class Admin
+ * Pieces of a storage settings screen: the path format guide and the
+ * connection test.
+ *
+ * @since 1.0.0
  */
 class Admin {
 
@@ -26,6 +29,7 @@ class Admin {
 	 * @param string $button_id Connection test button ID
 	 * @param string $result_id Connection test result ID
 	 * @param bool   $show_test Whether to show connection test
+	 * @since 1.0.0
 	 */
 	public static function render_validation_content( string $button_id, string $result_id, bool $show_test = true ): void {
 		?>
@@ -42,6 +46,7 @@ class Admin {
 	 * Render path format guide section
 	 *
 	 * @param array $additional_formats Additional formats to merge with defaults
+	 * @since 1.0.0
 	 */
 	public static function render_path_format_guide( array $additional_formats = [] ): void {
 		$formats = array_merge( self::get_default_path_formats(), $additional_formats );
@@ -64,6 +69,7 @@ class Admin {
 	 * Get default path formats
 	 *
 	 * @return array Default path format examples
+	 * @since 1.0.0
 	 */
 	public static function get_default_path_formats(): array {
 		return [
@@ -87,6 +93,7 @@ class Admin {
 	 *
 	 * @param string $button_id Button ID
 	 * @param string $result_id Result span ID
+	 * @since 1.0.0
 	 */
 	public static function render_connection_test( string $button_id, string $result_id ): void {
 		?>

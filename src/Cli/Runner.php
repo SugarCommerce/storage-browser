@@ -21,7 +21,9 @@ use SugarCommerce\StorageBrowser\Client;
 use SugarCommerce\StorageBrowser\Utils\Parse;
 
 /**
- * Class Runner
+ * The work behind the CLI commands, with no WP_CLI in it.
+ *
+ * @since 1.0.0
  */
 class Runner {
 
@@ -30,6 +32,7 @@ class Runner {
 	 *
 	 * @param Files  $store  The host plugin's file table.
 	 * @param Client $client Configured S3 client.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		private Files $store,
@@ -44,6 +47,7 @@ class Runner {
 	 * store needs, rather than an entire uploads directory.
 	 *
 	 * @return array{s3: string[], other: string[]}
+	 * @since 1.0.0
 	 */
 	public function manifest(): array {
 		$s3    = [];
@@ -80,6 +84,7 @@ class Runner {
 	 * @param callable|null $progress Called with each path as it is checked.
 	 *
 	 * @return array{checked: int, missing: array, unreadable: array, skipped: array}
+	 * @since 1.0.0
 	 */
 	public function verify( ?callable $progress = null ): array {
 		$checked    = 0;
@@ -157,6 +162,7 @@ class Runner {
 	 * @param callable|null $progress Called with each reference as it is planned.
 	 *
 	 * @return array{plans: array, unmatched: array, rejected: array}
+	 * @since 1.0.0
 	 */
 	public function plan( array $grouped, string $mode, bool $verify = true, ?callable $progress = null ): array {
 		$plans     = [];
@@ -217,6 +223,7 @@ class Runner {
 	 * @param string $mode  One of the Files mode constants.
 	 *
 	 * @return int Number of posts written.
+	 * @since 1.0.0
 	 */
 	public function apply( array $plans, string $mode ): int {
 		$written = 0;
@@ -242,6 +249,7 @@ class Runner {
 	 * @param array $files Files for one reference.
 	 *
 	 * @return array<int, array{path: string, reason: string}>
+	 * @since 1.0.0
 	 */
 	private function unusable( array $files ): array {
 		$problems = [];

@@ -19,8 +19,6 @@ use SugarCommerce\Storage\Files\Mime;
 use WP_Error;
 
 /**
- * Trait Links
- *
  * Presigned links to download or upload one object, with a fallback for a caller that wants a URL either way.
  *
  * @since 1.0.0
@@ -35,6 +33,7 @@ trait Links {
 	 * @param int    $expires    Minutes it works for, 1 to 10080.
 	 *
 	 * @return string|WP_Error
+	 * @since 1.0.0
 	 */
 	public function get_presigned_url( string $bucket, string $object_key, int $expires = 60 ): string|WP_Error {
 		return $this->presign( Method::GET, $bucket, $object_key, $expires );
@@ -49,6 +48,7 @@ trait Links {
 	 * @param string $fallback   What to return instead.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_presigned_url_or_fallback( string $bucket, string $object_key, int $expires = 60, string $fallback = '' ): string {
 		$url = $this->get_presigned_url( $bucket, $object_key, $expires );
@@ -67,6 +67,7 @@ trait Links {
 	 * @param int    $expires    Minutes it works for.
 	 *
 	 * @return string|WP_Error `invalid_file_type` for a refused type.
+	 * @since 1.0.0
 	 */
 	public function get_presigned_upload_url( string $bucket, string $object_key, int $expires = 15 ): string|WP_Error {
 		$filename = Filename::basename( $object_key );
@@ -95,6 +96,7 @@ trait Links {
 	 * @param string $fallback   What to return instead.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_presigned_upload_url_or_fallback( string $bucket, string $object_key, int $expires = 15, string $fallback = '' ): string {
 		$url = $this->get_presigned_upload_url( $bucket, $object_key, $expires );
@@ -112,6 +114,7 @@ trait Links {
 	 *
 	 * @return string|WP_Error `invalid_parameters` for a key or bucket that
 	 *                         cannot be signed.
+	 * @since 1.0.0
 	 */
 	private function presign( Method $method, string $bucket, string $object_key, int $minutes ): string|WP_Error {
 		if ( '' === $bucket || '' === $object_key ) {

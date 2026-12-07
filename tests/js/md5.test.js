@@ -7,6 +7,12 @@ import { expect, test } from 'vitest';
 
 import { md5Base64, md5Hex } from '../../assets/js/lib/md5';
 
+/**
+ * A string's UTF-8 bytes.
+ *
+ * @param {string} text The string.
+ * @return {Uint8Array} Its bytes.
+ */
 const bytes = ( text ) => new TextEncoder().encode( text );
 
 test( 'md5 matches the RFC 1321 vectors', () => {

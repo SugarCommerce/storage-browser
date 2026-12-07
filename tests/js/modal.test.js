@@ -12,6 +12,13 @@ afterEach( async () => {
 	document.body.innerHTML = '';
 } );
 
+/**
+ * Press a key on the page.
+ *
+ * @param {string}  name     The key, such as `Tab`.
+ * @param {boolean} shiftKey Whether Shift is held.
+ * @return {boolean} False when the press was cancelled.
+ */
 const key = ( name, shiftKey = false ) =>
 	document.dispatchEvent(
 		new KeyboardEvent( 'keydown', {

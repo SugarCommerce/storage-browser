@@ -26,6 +26,12 @@ export const STRINGS = {
 	corsError: 'CORS refused it',
 };
 
+/**
+ * The MD5 of some bytes, as S3's Content-MD5 header carries it.
+ *
+ * @param {Uint8Array|Buffer} bytes The bytes.
+ * @return {string} The digest, base64.
+ */
 export const md5 = ( bytes ) =>
 	createHash( 'md5' ).update( Buffer.from( bytes ) ).digest( 'base64' );
 

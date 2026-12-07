@@ -22,8 +22,6 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * Trait UploadRoutes
- *
  * Resumable browser uploads: start, status, part URLs, finish and abort.
  *
  * An upload id is only ever the current user's, in the bucket the route
@@ -43,6 +41,7 @@ trait UploadRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_start_upload( WP_REST_Request $request ) {
 		$bucket    = (string) $request['bucket'];
@@ -90,6 +89,7 @@ trait UploadRoutes {
 	 * @param string $bucket Bucket name.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function checksums_allowed( string $bucket ): bool {
 		$origin = Origin::current();
@@ -120,6 +120,7 @@ trait UploadRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_upload_status( WP_REST_Request $request ) {
 		$upload = $this->owned_upload( $request );
@@ -139,6 +140,7 @@ trait UploadRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_sign_upload_parts( WP_REST_Request $request ) {
 		$upload = $this->owned_upload( $request );
@@ -164,6 +166,7 @@ trait UploadRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_complete_upload( WP_REST_Request $request ) {
 		$upload = $this->owned_upload( $request );
@@ -197,6 +200,7 @@ trait UploadRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_abort_upload( WP_REST_Request $request ) {
 		$upload = $this->owned_upload( $request );
@@ -221,6 +225,7 @@ trait UploadRoutes {
 	 * @param string $bucket Bucket name.
 	 *
 	 * @return Multipart
+	 * @since 1.0.0
 	 */
 	private function multipart( string $bucket ): Multipart {
 		return new Multipart( $this->client->bucket( $bucket ) );
@@ -235,6 +240,7 @@ trait UploadRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return Upload|WP_Error
+	 * @since 1.0.0
 	 */
 	private function owned_upload( WP_REST_Request $request ): Upload|WP_Error {
 		$upload = $this->multipart( (string) $request['bucket'] )->find( (string) $request['id'] );
@@ -257,6 +263,7 @@ trait UploadRoutes {
 	 * @param bool   $resumed Whether it was begun before.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	private function upload_payload( Upload $upload, bool $resumed ): array {
 		return [
@@ -281,6 +288,7 @@ trait UploadRoutes {
 	 * @param WP_Error $error The failure.
 	 *
 	 * @return WP_Error
+	 * @since 1.0.0
 	 */
 	private function upload_error( WP_Error $error ): WP_Error {
 		$data = (array) $error->get_error_data();

@@ -20,8 +20,6 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * Trait BucketRoutes
- *
  * The bucket list, one bucket's details and listing, and the cache.
  *
  * @since 1.0.0
@@ -32,6 +30,7 @@ trait BucketRoutes {
 	 * Clear all cached S3 data
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_clear_cache() {
 		if ( ! $this->client->cache()->flush() ) {
@@ -47,6 +46,7 @@ trait BucketRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_get_bucket_details( WP_REST_Request $request ) {
 		$bucket = (string) $request['bucket'];
@@ -71,6 +71,7 @@ trait BucketRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_list_objects( WP_REST_Request $request ) {
 		$page = Objects::get_page_data(
@@ -95,6 +96,7 @@ trait BucketRoutes {
 	 * the key can list.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_list_buckets() {
 		$names = array_values( array_unique( array_filter( array_map( 'strval', ( $this->allowed_buckets )() ) ) ) );
@@ -121,6 +123,7 @@ trait BucketRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_browse( WP_REST_Request $request ) {
 		$page = Listing::browse(

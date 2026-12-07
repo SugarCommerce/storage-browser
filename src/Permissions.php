@@ -21,7 +21,9 @@ namespace SugarCommerce\StorageBrowser;
 
 
 /**
- * Class Permissions
+ * Works out what a set of credentials can actually do with a bucket.
+ *
+ * @since 1.0.0
  */
 class Permissions {
 
@@ -39,6 +41,7 @@ class Permissions {
 	 *
 	 * @param Client $client Client to probe with.
 	 * @param Cache  $cache  Where results are kept between requests.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		private Client $client,
@@ -58,6 +61,7 @@ class Permissions {
 	 * @param bool   $probe_writes Whether to attempt a write and a delete.
 	 *
 	 * @return array Read, write and delete flags, plus any errors.
+	 * @since 1.0.0
 	 */
 	public function check( string $bucket, bool $use_cache = true, bool $probe_writes = true ): array {
 		$key = $this->cache->key( 'key_permissions', [
@@ -104,6 +108,7 @@ class Permissions {
 	 * @param string $bucket Bucket name.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function forget( string $bucket ): void {
 		$this->cache->flush_bucket( $bucket );
@@ -116,6 +121,7 @@ class Permissions {
 	 * @param array  $permissions Result so far.
 	 *
 	 * @return array Updated result.
+	 * @since 1.0.0
 	 */
 	private function probe_writes( string $bucket, array $permissions ): array {
 		$key = 'permissions-test-' . wp_generate_password( 16, false ) . '.txt';
@@ -157,6 +163,7 @@ class Permissions {
 	 * @param string $content Body.
 	 *
 	 * @return bool Whether storage took it.
+	 * @since 1.0.0
 	 */
 	private function put( string $bucket, string $key, string $content ): bool {
 		try {
@@ -173,6 +180,7 @@ class Permissions {
 	 * theirs and is safe to remove.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function probe_content(): string {
 		return sprintf(

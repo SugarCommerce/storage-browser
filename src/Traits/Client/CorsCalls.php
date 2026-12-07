@@ -18,8 +18,6 @@ use SugarCommerce\S3\Cors\Rules;
 use WP_Error;
 
 /**
- * Trait CorsCalls
- *
  * A bucket's CORS rules: read, set for a scenario, remove, and whether a browser upload will work.
  *
  * @since 1.0.0
@@ -33,6 +31,7 @@ trait CorsCalls {
 	 * @param bool   $use_cache Whether a cached answer will do.
 	 *
 	 * @return array<int, array<string, mixed>>|WP_Error No configuration is no rules.
+	 * @since 1.0.0
 	 */
 	public function get_cors_rules( string $bucket, bool $use_cache = true ): array|WP_Error {
 		$key    = $this->cache->key( 'cors_config', [ 'bucket' => $bucket ] );
@@ -70,6 +69,7 @@ trait CorsCalls {
 	 * @param array    $extra    Anything the scenario takes besides.
 	 *
 	 * @return true|WP_Error
+	 * @since 1.0.0
 	 */
 	public function set_cors_scenario( string $bucket, string $scenario = 'public_read', array $origins = [ '*' ], array $extra = [] ): true|WP_Error {
 		$set = $this->attempt( fn() => $this->bucket( $bucket )->set_cors( Rules::policy( $scenario, $origins, $extra ) ) );
@@ -89,6 +89,7 @@ trait CorsCalls {
 	 * @param string $bucket Bucket name.
 	 *
 	 * @return true|WP_Error
+	 * @since 1.0.0
 	 */
 	public function delete_cors_configuration( string $bucket ): true|WP_Error {
 		$deleted = $this->attempt( fn() => $this->bucket( $bucket )->delete_cors() );
@@ -110,6 +111,7 @@ trait CorsCalls {
 	 * @param bool   $use_cache Whether cached rules will do.
 	 *
 	 * @return array<string, mixed>|WP_Error S3\Cors\Analysis::allows_upload(), with the bucket.
+	 * @since 1.0.0
 	 */
 	public function cors_allows_upload( string $bucket, string $origin = '*', bool $use_cache = true ): array|WP_Error {
 		$rules = $this->get_cors_rules( $bucket, $use_cache );
@@ -124,6 +126,7 @@ trait CorsCalls {
 	 * @param bool   $use_cache Whether cached rules will do.
 	 *
 	 * @return array<string, mixed>|WP_Error S3\Cors\Analysis::describe(), with the bucket.
+	 * @since 1.0.0
 	 */
 	public function analyze_cors_configuration( string $bucket, bool $use_cache = true ): array|WP_Error {
 		$rules = $this->get_cors_rules( $bucket, $use_cache );

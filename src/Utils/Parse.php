@@ -15,8 +15,6 @@ namespace SugarCommerce\StorageBrowser\Utils;
 use SugarCommerce\S3\Address;
 
 /**
- * Class Parse
- *
  * Reading a file path somebody typed -- into a product's download field, a
  * CSV for the WP-CLI import -- as a bucket and an object.
  *
@@ -25,6 +23,8 @@ use SugarCommerce\S3\Address;
  * is dropped rather than kept as a folder. Stricter in two ways a typed field
  * needs: a full URL is somebody else's file, and a value carrying a shortcode
  * (`[download id=…]`) belongs to the plugin that owns the shortcode.
+ *
+ * @since 1.0.0
  */
 final class Parse {
 
@@ -34,6 +34,7 @@ final class Parse {
 	 * @param string $path Path to parse: `s3://bucket/key` or `bucket/key`.
 	 *
 	 * @return array{bucket: string, object: string}|false False when it is not one.
+	 * @since 1.0.0
 	 */
 	public static function path( string $path ): array|false {
 		$path = trim( $path );
@@ -67,6 +68,7 @@ final class Parse {
 	 * @param string $path Path to check.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function is_file( string $path ): bool {
 		$parsed = self::path( $path );
@@ -80,6 +82,7 @@ final class Parse {
 	 * @param string $path The value.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function has_shortcode( string $path ): bool {
 		return str_contains( $path, '[' ) && str_contains( $path, ']' );

@@ -19,6 +19,8 @@ namespace SugarCommerce\StorageBrowser\Utils;
  *
  * Unprefixed, a hook is `sugarcommerce_storage_browser_{name}`; in a build prefixed
  * `MyPlugin\` it is `myplugin_sugarcommerce_storage_browser_{name}`.
+ *
+ * @since 1.0.0
  */
 final class Runtime extends \SugarCommerce\Plugin\Runtime {
 

@@ -18,6 +18,8 @@ use WP_List_Table;
 
 /**
  * S3 Buckets List Table
+ *
+ * @since 1.0.0
  */
 class Buckets extends WP_List_Table {
 
@@ -53,9 +55,12 @@ class Buckets extends WP_List_Table {
 	private array $allowed = [];
 
 	/**
-	 * Constructor
+	 * The list of buckets one storage account holds.
 	 *
-	 * @param array $args Additional args
+	 * @param array $args `client`, the storage client; `provider_id`; `tab`,
+	 *                    the media modal tab it is drawn in, if any; and
+	 *                    `allowed`, the buckets it may show (empty for any).
+	 * @since 1.0.0
 	 */
 	public function __construct( $args = array() ) {
 		parent::__construct( [
@@ -72,6 +77,8 @@ class Buckets extends WP_List_Table {
 
 	/**
 	 * Get columns
+	 *
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function get_columns() {
@@ -83,6 +90,8 @@ class Buckets extends WP_List_Table {
 
 	/**
 	 * Prepare items
+	 *
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function prepare_items() {
@@ -123,7 +132,13 @@ class Buckets extends WP_List_Table {
 	}
 
 	/**
-	 * Column default
+	 * A column with no method of its own: the item's value for it.
+	 *
+	 * @param array  $item        The bucket.
+	 * @param string $column_name The column.
+	 *
+	 * @return string The value, or '' when it has none.
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function column_default( $item, $column_name ) {
@@ -131,7 +146,12 @@ class Buckets extends WP_List_Table {
 	}
 
 	/**
-	 * Column name - Now clickable with proper attributes
+	 * The bucket's name, as a link that opens it, with its row actions.
+	 *
+	 * @param array $item The bucket.
+	 *
+	 * @return string Markup.
+	 * @since 1.0.0
 	 */
 	public function column_name( $item ) {
 		$bucket  = $item['name'];
@@ -148,7 +168,12 @@ class Buckets extends WP_List_Table {
 	}
 
 	/**
-	 * Column created - Display formatted creation date with relative time
+	 * When the bucket was made, with how long ago underneath.
+	 *
+	 * @param array $item The bucket.
+	 *
+	 * @return string Markup.
+	 * @since 1.0.0
 	 */
 	public function column_created( $item ) {
 		$formatted_date = $item['created']; // Already formatted in prepare_items
@@ -176,11 +201,12 @@ class Buckets extends WP_List_Table {
 	}
 
 	/**
-	 * Generate row actions - SIMPLIFIED to just Browse and Details
+	 * The row's actions: Browse and Details.
 	 *
 	 * @param array $item Item data
 	 *
 	 * @return array Array of action links
+	 * @since 1.0.0
 	 */
 	protected function get_row_actions( array $item ): array {
 		$bucket  = $item['name'];
@@ -208,6 +234,7 @@ class Buckets extends WP_List_Table {
 	 * Display table navigation
 	 *
 	 * @param string $which Which tablenav ('top' or 'bottom')
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function display_tablenav( $which ) {
@@ -267,6 +294,8 @@ class Buckets extends WP_List_Table {
 
 	/**
 	 * No items found text
+	 *
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function no_items() {

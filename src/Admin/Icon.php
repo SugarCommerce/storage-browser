@@ -15,8 +15,6 @@ namespace SugarCommerce\StorageBrowser\Admin;
 use SugarCommerce\Plugin\Assets;
 
 /**
- * Class Icon
- *
  * Every icon the browser draws, in one place, as an inline Heroicon (outline,
  * MIT, assets/icons/heroicons).
  *
@@ -25,6 +23,8 @@ use SugarCommerce\Plugin\Assets;
  * on what else the site ran. Twelve small SVGs are cheaper than that
  * uncertainty. Each carries the class `arraypress-icon`, the one other
  * libraries' icons carry, so a single stylesheet rule sizes them all.
+ *
+ * @since 1.0.0
  */
 final class Icon {
 
@@ -73,6 +73,7 @@ final class Icon {
 	 * @param string $class Extra classes for the element.
 	 *
 	 * @return string Decorative (`aria-hidden`) markup.
+	 * @since 1.0.0
 	 */
 	public static function render( string $name, string $class = '' ): string {
 		$file = self::ICONS[ $name ] ?? self::ICONS['file'];
@@ -102,6 +103,7 @@ final class Icon {
 	 * @param string $category Mime::category() of the file.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function file( string $category ): string {
 		$key = in_array( $category, [ 'image', 'video', 'audio', 'document', 'archive' ], true ) ? $category : 'file';
@@ -116,6 +118,7 @@ final class Icon {
 	 * which icon is used is decided here, once.
 	 *
 	 * @return array<string, string>
+	 * @since 1.0.0
 	 */
 	public static function for_scripts(): array {
 		return [
@@ -132,6 +135,7 @@ final class Icon {
 	 * The icons the picker draws: its controls, and one per kind of file.
 	 *
 	 * @return array<string, string> Name => markup.
+	 * @since 1.0.0
 	 */
 	public static function for_picker(): array {
 		$icons = [
@@ -155,6 +159,7 @@ final class Icon {
 	 * @param string $file The Heroicon's name.
 	 *
 	 * @return string '' when the file is missing.
+	 * @since 1.0.0
 	 */
 	private static function svg( string $file ): string {
 		if ( ! isset( self::$svg[ $file ] ) ) {

@@ -19,8 +19,6 @@ use Throwable;
 use WP_Error;
 
 /**
- * Trait BucketCalls
- *
  * The buckets these keys can see, and what one of them is: count, options, existence, region and details.
  *
  * @since 1.0.0
@@ -33,6 +31,7 @@ trait BucketCalls {
 	 * @param string[] $names Bucket names.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function set_known_buckets( array $names ): self {
 		$this->known_buckets = self::names( $names );
@@ -54,6 +53,7 @@ trait BucketCalls {
 	 * @return array{buckets: array<int, array{name: string, created: string}>, scoped: bool}|WP_Error
 	 *         `bucket_listing_forbidden` (403) for a scoped token with no
 	 *         bucket that answers.
+	 * @since 1.0.0
 	 */
 	public function get_buckets( bool $use_cache = true ): array|WP_Error {
 		$key    = $this->cache->key( 'buckets' );
@@ -122,6 +122,7 @@ trait BucketCalls {
 	 * @param bool $use_cache Whether a cached listing will do.
 	 *
 	 * @return array{count: int, buckets: array<int, string>}|WP_Error
+	 * @since 1.0.0
 	 */
 	public function get_bucket_count( bool $use_cache = false ): array|WP_Error {
 		$result = $this->get_buckets( $use_cache );
@@ -144,6 +145,7 @@ trait BucketCalls {
 	 * @param bool $use_cache Whether a cached listing will do.
 	 *
 	 * @return array<string, string> Empty when nothing could be listed.
+	 * @since 1.0.0
 	 */
 	public function get_bucket_options( bool $use_cache = true ): array {
 		$result = $this->get_buckets( $use_cache );
@@ -165,6 +167,7 @@ trait BucketCalls {
 	 *
 	 * @return array{bucket: string, exists: bool}|WP_Error A refusal other
 	 *         than NoSuchBucket is an error: it says nothing about existence.
+	 * @since 1.0.0
 	 */
 	public function bucket_exists( string $bucket, bool $use_cache = true ): array|WP_Error {
 		if ( '' === $bucket ) {
@@ -203,6 +206,7 @@ trait BucketCalls {
 	 * @param bool   $use_cache Whether a cached answer will do.
 	 *
 	 * @return string|WP_Error
+	 * @since 1.0.0
 	 */
 	public function get_bucket_location( string $bucket, bool $use_cache = true ): string|WP_Error {
 		$key    = $this->cache->key( 'bucket_location', [ 'bucket' => $bucket ] );
@@ -237,6 +241,7 @@ trait BucketCalls {
 	 * @param bool        $use_cache      Whether cached answers will do.
 	 *
 	 * @return array<string, mixed>|WP_Error
+	 * @since 1.0.0
 	 */
 	public function get_bucket_details( string $bucket, ?string $current_origin = null, bool $use_cache = true ): array|WP_Error {
 		if ( '' === $bucket ) {

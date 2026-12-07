@@ -24,10 +24,10 @@ use SugarCommerce\StorageBrowser\Client;
 use SugarCommerce\StorageBrowser\Utils\Directory;
 
 /**
- * Class Objects
- *
  * Extends WP_List_Table to display S3 objects and prefixes with proper pagination
  * and file operations support including renaming, folder deletion, and details modal.
+ *
+ * @since 1.0.0
  */
 class Objects extends WP_List_Table {
 
@@ -81,7 +81,7 @@ class Objects extends WP_List_Table {
 	private int $per_page;
 
 	/**
-	 * Constructor
+	 * The list of the files and folders under one prefix of a bucket.
 	 *
 	 * @param array $args        {
 	 *                           Configuration arguments.
@@ -92,6 +92,7 @@ class Objects extends WP_List_Table {
 	 * @type string $provider_id Provider identifier.
 	 * @type int    $per_page    Optional. Items per page. Default 1000.
 	 *                           }
+	 * @since 1.0.0
 	 */
 	public function __construct( array $args = [] ) {
 		self::load_admin_includes();
@@ -118,6 +119,7 @@ class Objects extends WP_List_Table {
 	 * template.php, and the screen it makes is WP_Screen's.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private static function load_admin_includes(): void {
 		if ( function_exists( 'convert_to_screen' ) ) {
@@ -133,6 +135,7 @@ class Objects extends WP_List_Table {
 	 * Get table columns
 	 *
 	 * @return array Column definitions
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function get_columns(): array {
@@ -158,6 +161,7 @@ class Objects extends WP_List_Table {
 	 * Get API results from S3 with caching
 	 *
 	 * @return array|WP_Error API results or error object
+	 * @since 1.0.0
 	 */
 	private function get_api_results() {
 		if ( $this->api_result !== null ) {
@@ -187,6 +191,7 @@ class Objects extends WP_List_Table {
 	 * Fetches data from S3 API and formats it for table display.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function prepare_items(): void {
@@ -252,6 +257,7 @@ class Objects extends WP_List_Table {
 	 * @param array $item Item data
 	 *
 	 * @return string Column HTML
+	 * @since 1.0.0
 	 */
 	public function column_type( array $item ): string {
 		if ( $item['type'] === 'folder' ) {
@@ -277,6 +283,7 @@ class Objects extends WP_List_Table {
 	 * @param array $item Item data
 	 *
 	 * @return string Column HTML
+	 * @since 1.0.0
 	 */
 	public function column_modified( array $item ): string {
 		if ( $item['type'] === 'folder' || $item['modified'] === '-' ) {
@@ -315,6 +322,7 @@ class Objects extends WP_List_Table {
 	 * @param array $item Item data
 	 *
 	 * @return array Array of action links
+	 * @since 1.0.0
 	 */
 	protected function get_row_actions( array $item ): array {
 		$actions = [];
@@ -395,6 +403,7 @@ class Objects extends WP_List_Table {
 	 * Whether the current listing contains anything selectable
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function has_files(): bool {
 		foreach ( $this->items as $item ) {
@@ -416,6 +425,7 @@ class Objects extends WP_List_Table {
 	 * @param array $item Item data.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function column_cb( $item ): string {
@@ -439,6 +449,7 @@ class Objects extends WP_List_Table {
 	 * @param array $item Item data
 	 *
 	 * @return string Column HTML
+	 * @since 1.0.0
 	 */
 	public function column_actions( array $item ): string {
 		if ( $item['type'] === 'file' ) {
@@ -471,6 +482,7 @@ class Objects extends WP_List_Table {
 	 * @param string $column_name Column identifier
 	 *
 	 * @return string Column content
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function column_default( $item, $column_name ): string {
@@ -483,6 +495,7 @@ class Objects extends WP_List_Table {
 	 * @param array $item Item data
 	 *
 	 * @return string Column HTML
+	 * @since 1.0.0
 	 */
 	public function column_name( array $item ): string {
 		$actions = $this->get_row_actions( $item );
@@ -514,6 +527,7 @@ class Objects extends WP_List_Table {
 	 * @param string $which Position: 'top' or 'bottom'
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	protected function display_tablenav( $which ): void {
@@ -595,6 +609,7 @@ class Objects extends WP_List_Table {
 	 * @param string $continuation_token Pagination token.
 	 *
 	 * @return array|WP_Error Page payload, or WP_Error on failure.
+	 * @since 1.0.0
 	 */
 	public static function get_page_data(
 		Client $client,
@@ -652,6 +667,7 @@ class Objects extends WP_List_Table {
 	 * @param array $item Item data
 	 *
 	 * @return string HTML for table row
+	 * @since 1.0.0
 	 */
 	public function render_row( array $item ): string {
 		$output = '<tr>';
@@ -669,6 +685,7 @@ class Objects extends WP_List_Table {
 	 * Message displayed when no items are found
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	#[\Override]
 	public function no_items(): void {

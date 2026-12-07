@@ -29,8 +29,6 @@ use SugarCommerce\StorageBrowser\Utils\Sanitize;
 use WP_Error;
 
 /**
- * Class Client
- *
  * What the browser asks of storage, cached, and answered the way its REST
  * routes and list tables want: an array, or a WP_Error carrying storage's own
  * code, its words and a status a REST response can use.
@@ -41,6 +39,8 @@ use WP_Error;
  *
  * One trait per job in Traits/Client: buckets, objects, folders, links,
  * CORS, and turning a refusal into a WP_Error.
+ *
+ * @since 1.0.0
  */
 class Client {
 	use Debug;
@@ -119,6 +119,7 @@ class Client {
 	 * @param string|null $context    Which integration this client serves.
 	 *
 	 * @throws InvalidArgumentException When a credential is empty.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		Account $account,
@@ -152,6 +153,7 @@ class Client {
 	 * @param string|null $context Optional context identifier.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function cache_prefix( ?string $context ): string {
 		$build = Runtime::build();
@@ -168,6 +170,7 @@ class Client {
 	 * This client's response cache.
 	 *
 	 * @return Cache
+	 * @since 1.0.0
 	 */
 	public function cache(): Cache {
 		return $this->cache;
@@ -177,6 +180,7 @@ class Client {
 	 * The credential permission probe.
 	 *
 	 * @return Permissions
+	 * @since 1.0.0
 	 */
 	public function permissions(): Permissions {
 		return $this->permissions ??= new Permissions( $this, $this->cache );
@@ -186,6 +190,7 @@ class Client {
 	 * The storage account requests go to.
 	 *
 	 * @return Account
+	 * @since 1.0.0
 	 */
 	public function get_account(): Account {
 		return $this->account;
@@ -195,6 +200,7 @@ class Client {
 	 * The signer every request is signed with.
 	 *
 	 * @return Signer
+	 * @since 1.0.0
 	 */
 	public function signer(): Signer {
 		return $this->signer;
@@ -206,6 +212,7 @@ class Client {
 	 * @param string $name Bucket name.
 	 *
 	 * @return Bucket
+	 * @since 1.0.0
 	 */
 	public function bucket( string $name ): Bucket {
 		return new Bucket( $this->signer, $name );

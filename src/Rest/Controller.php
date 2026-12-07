@@ -37,10 +37,10 @@ use WP_Error;
 use WP_REST_Response;
 
 /**
- * Class Controller
- *
  * The routes, their permission checks and their handlers are traits in
  * Traits/Controller, one per job; the namespace and route base are here.
+ *
+ * @since 1.0.0
  */
 class Controller {
 
@@ -62,6 +62,7 @@ class Controller {
 	 * @param string  $route_base      Segment identifying this instance's routes.
 	 * @param Closure $allowed_buckets Resolver for the bucket allow-list.
 	 * @param string  $default_bucket  Bucket the browser opens on, or ''.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		private Client $client,
@@ -117,6 +118,7 @@ class Controller {
 	 * @param string $namespace Namespace, e.g. 'my-plugin/v1'.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function set_rest_namespace( string $namespace ): self {
 		$this->rest_namespace = trim( $namespace, '/' );
@@ -147,6 +149,7 @@ class Controller {
 	 * with no configuration required.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_rest_namespace(): string {
 		if ( '' !== $this->rest_namespace ) {
@@ -168,6 +171,7 @@ class Controller {
 	 * method that had moved, and to do it in a code path no test covers.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function route_path(): string {
 		return $this->get_rest_namespace() . '/' . $this->get_rest_route_base();
@@ -177,6 +181,7 @@ class Controller {
 	 * Get the route base identifying this browser instance
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	protected function get_rest_route_base(): string {
 		return sanitize_key( $this->route_base );
@@ -189,6 +194,7 @@ class Controller {
 	 * @param int   $status HTTP status.
 	 *
 	 * @return WP_REST_Response
+	 * @since 1.0.0
 	 */
 	private function rest_ok( array $data = [], int $status = 200 ): WP_REST_Response {
 		return new WP_REST_Response( $data, $status );
@@ -202,6 +208,7 @@ class Controller {
 	 * @param int    $status  HTTP status.
 	 *
 	 * @return WP_Error
+	 * @since 1.0.0
 	 */
 	private function rest_fail( string $code, string $message, int $status = 400 ): WP_Error {
 		return new WP_Error( $code, $message, [ 'status' => $status ] );

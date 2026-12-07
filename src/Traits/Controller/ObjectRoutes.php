@@ -24,8 +24,6 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * Trait ObjectRoutes
- *
  * Objects: delete, rename, move, what refers to one, and links to download or upload.
  *
  * @since 1.0.0
@@ -38,6 +36,7 @@ trait ObjectRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_delete_object( WP_REST_Request $request ) {
 		$bucket = (string) $request['bucket'];
@@ -64,6 +63,7 @@ trait ObjectRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_rename_object( WP_REST_Request $request ) {
 		$bucket       = (string) $request['bucket'];
@@ -139,6 +139,7 @@ trait ObjectRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_move_object( WP_REST_Request $request ) {
 		$bucket        = (string) $request['bucket'];
@@ -202,6 +203,7 @@ trait ObjectRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_object_references( WP_REST_Request $request ) {
 		$bucket = (string) $request['bucket'];
@@ -245,6 +247,7 @@ trait ObjectRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_get_download_url( WP_REST_Request $request ) {
 		$bucket  = (string) $request['bucket'];
@@ -286,6 +289,7 @@ trait ObjectRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_get_upload_url( WP_REST_Request $request ) {
 		$bucket = (string) $request['bucket'];

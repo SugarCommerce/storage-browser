@@ -30,10 +30,10 @@ if ( ! class_exists( 'WP_List_Table' ) ) {
 }
 
 /**
- * Class Browser
- *
  * S3 Media Browser for WordPress that provides a clean interface for browsing and selecting
  * S3-compatible storage files directly within the WordPress media uploader.
+ *
+ * @since 1.0.0
  */
 class Browser {
 	use Debug;
@@ -121,6 +121,7 @@ class Browser {
 	 * @param string|null       $context            Which integration this instance serves.
 	 * @param bool              $debug              Whether to emit debug output.
 	 * @param string|array|null $admin_hook         Admin page hook(s) to load assets on.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		Account $account,
@@ -183,6 +184,7 @@ class Browser {
 	 * Hook the browser into WordPress.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function register_hooks(): void {
 		add_filter( 'media_upload_tabs', [ $this->media, 'add_media_tab' ] );
@@ -221,6 +223,7 @@ class Browser {
 	 * @param string[] $buckets Bucket names. Empty array removes the restriction.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function set_allowed_buckets( array $buckets ): self {
 		$this->allowed_buckets = array_values( array_filter( array_map( 'strval', $buckets ) ) );
@@ -242,6 +245,7 @@ class Browser {
 	 * e.g. returning a single bucket for non-administrators.
 	 *
 	 * @return string[] Allowed bucket names; empty means no restriction
+	 * @since 1.0.0
 	 */
 	public function get_allowed_buckets(): array {
 		/**
@@ -265,6 +269,7 @@ class Browser {
 	 * share REST route bases, asset handles or media tab ids.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_hook_suffix(): string {
 		return $this->config->hook_suffix();
@@ -274,6 +279,7 @@ class Browser {
 	 * Get the media uploader tab id for this browser
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_tab_id(): string {
 		return $this->config->tab_id();
@@ -285,6 +291,7 @@ class Browser {
 	 * @param string|array $hook Hook suffix, or several.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function set_admin_hook( $hook ): void {
 		if ( is_string( $hook ) && '' !== $hook ) {
@@ -317,6 +324,7 @@ class Browser {
 	 * @param string|string[] $hook Admin page hook suffix, or several.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function set_host_hook( $hook ): void {
 		if ( is_string( $hook ) && '' !== $hook ) {
@@ -334,6 +342,7 @@ class Browser {
 	 * @param string $hook Hook suffix to test.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function matches_admin_hook( string $hook ): bool {
 		return in_array( $hook, $this->admin_hook, true );
@@ -347,6 +356,7 @@ class Browser {
 	 * @param string $namespace Namespace, e.g. 'my-plugin/v1'.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function set_rest_namespace( string $namespace ): self {
 		$this->rest->set_rest_namespace( $namespace );
@@ -358,6 +368,7 @@ class Browser {
 	 * Get the REST namespace this browser registers under
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_rest_namespace(): string {
 		return $this->rest->get_rest_namespace();
@@ -367,6 +378,7 @@ class Browser {
 	 * The "Choose from your bucket" picker for this browser
 	 *
 	 * @return Picker
+	 * @since 1.0.0
 	 */
 	public function picker(): Picker {
 		return $this->picker ??= new Picker( $this->config, $this->rest, fn(): array => $this->get_allowed_buckets() );
@@ -376,6 +388,7 @@ class Browser {
 	 * Get this browser's REST controller
 	 *
 	 * @return RestController
+	 * @since 1.0.0
 	 */
 	public function rest(): RestController {
 		return $this->rest;
@@ -385,6 +398,7 @@ class Browser {
 	 * Get the provider ID
 	 *
 	 * @return string Provider ID
+	 * @since 1.0.0
 	 */
 	public function get_provider_id(): string {
 		return $this->config->provider_id;
@@ -397,6 +411,7 @@ class Browser {
 	 * browsers in one -- each clear their own buckets.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_prune_hook(): string {
 		return self::prune_hook( $this->config->hook_suffix() );
@@ -411,6 +426,7 @@ class Browser {
 	 * @param string $hook_suffix What get_hook_suffix() answers.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function prune_hook( string $hook_suffix ): string {
 		return Runtime::hook( 's3_prune_uploads_' . sanitize_key( $hook_suffix ) );
@@ -420,6 +436,7 @@ class Browser {
 	 * Put the daily clear-up in the calendar, once
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function schedule_prune(): void {
 		if ( false === wp_next_scheduled( $this->get_prune_hook() ) ) {
@@ -431,6 +448,7 @@ class Browser {
 	 * Take the daily clear-up out of the calendar
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function unschedule_prune(): void {
 		wp_clear_scheduled_hook( $this->get_prune_hook() );
@@ -444,6 +462,7 @@ class Browser {
 	 * The age is filterable through `s3_upload_prune_days`.
 	 *
 	 * @return array<string, array{aborted: int, failed: int, forgotten: int}|\WP_Error> Bucket => what happened.
+	 * @since 1.0.0
 	 */
 	public function prune_uploads(): array {
 		/**

@@ -18,7 +18,10 @@ use SugarCommerce\Support\Cache as StorageCache;
 use SugarCommerce\Support\Cleanup;
 
 /**
- * Class Cache
+ * A transient cache for S3 responses, keyed so that a whole bucket -- or
+ * everything -- can be invalidated in one write.
+ *
+ * @since 1.0.0
  */
 class Cache {
 
@@ -28,6 +31,7 @@ class Cache {
 	 * @param bool   $enabled Whether to read or write anything at all.
 	 * @param int    $ttl     Lifetime of an entry, in seconds.
 	 * @param string $prefix  Prefix for every key and counter this owns.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		private bool $enabled = true,
@@ -40,6 +44,7 @@ class Cache {
 	 * Whether this cache reads or writes anything.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_enabled(): bool {
 		return $this->enabled;
@@ -61,6 +66,7 @@ class Cache {
 	 *                       invalidated independently of the rest.
 	 *
 	 * @return string Cache key.
+	 * @since 1.0.0
 	 */
 	public function key( string $base, array $params = [], string $bucket = '' ): string {
 		// Most call sites already name the bucket inside $params; honour that
@@ -86,6 +92,7 @@ class Cache {
 	 * @param string $key Key from key().
 	 *
 	 * @return mixed The value, or false when there is none or caching is off.
+	 * @since 1.0.0
 	 */
 	public function get( string $key ) {
 		return $this->enabled ? StorageCache::get( $key, false ) : false;
@@ -99,6 +106,7 @@ class Cache {
 	 * @param int|null $ttl   Lifetime in seconds; this cache's own by default.
 	 *
 	 * @return bool Whether it was written.
+	 * @since 1.0.0
 	 */
 	public function set( string $key, $value, ?int $ttl = null ): bool {
 		return $this->enabled && StorageCache::set( $key, $value, $ttl ?? $this->ttl );
@@ -110,6 +118,7 @@ class Cache {
 	 * @param string $key Cache key.
 	 *
 	 * @return bool Whether it was removed.
+	 * @since 1.0.0
 	 */
 	public function forget( string $key ): bool {
 		return StorageCache::forget( $key );
@@ -119,6 +128,7 @@ class Cache {
 	 * Invalidate everything this cache owns.
 	 *
 	 * @return bool Whether the generation was bumped.
+	 * @since 1.0.0
 	 */
 	public function flush(): bool {
 		// The authoritative step: every existing key derives from the old
@@ -139,6 +149,7 @@ class Cache {
 	 * @param string $bucket Bucket name.
 	 *
 	 * @return bool Whether the generation was bumped.
+	 * @since 1.0.0
 	 */
 	public function flush_bucket( string $bucket ): bool {
 		return '' !== $bucket && $this->bump( $bucket );
@@ -150,6 +161,7 @@ class Cache {
 	 * @param string $bucket Bucket name, or '' for the global counter.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function generation_option( string $bucket = '' ): string {
 		return $this->prefix . 'cache_gen_' . ( '' === $bucket ? 'global' : md5( $bucket ) );
@@ -161,6 +173,7 @@ class Cache {
 	 * @param string $bucket Bucket name, or '' for the global counter.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	private function generation( string $bucket = '' ): int {
 		return (int) get_option( $this->generation_option( $bucket ), 0 );
@@ -172,6 +185,7 @@ class Cache {
 	 * @param string $bucket Bucket name, or '' for the global counter.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function bump( string $bucket = '' ): bool {
 		// autoload=false: these are read on demand, not on every page load.
@@ -186,6 +200,7 @@ class Cache {
 	 * nothing was removed.
 	 *
 	 * @return bool Whether rows were swept.
+	 * @since 1.0.0
 	 */
 	private function sweep_rows(): bool {
 		if ( wp_using_ext_object_cache() ) {

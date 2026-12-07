@@ -17,7 +17,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\StorageBrowser\Admin;
 
 /**
- * Class Screen
+ * Whether the browser belongs on the page currently being rendered.
+ *
+ * @since 1.0.0
  */
 class Screen {
 
@@ -39,6 +41,7 @@ class Screen {
 	 * Build the screen tests for one browser instance.
 	 *
 	 * @param Config $config Browser configuration.
+	 * @since 1.0.0
 	 */
 	public function __construct( private Config $config ) {
 	}
@@ -47,6 +50,7 @@ class Screen {
 	 * The post currently being edited, if any.
 	 *
 	 * @return int Post id, or 0.
+	 * @since 1.0.0
 	 */
 	public function current_post_id(): int {
 		// The media modal passes the post it was opened from, which is the
@@ -72,6 +76,7 @@ class Screen {
 	 * @param string $post_type Post type to test.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function allows_post_type( string $post_type ): bool {
 		return ! $this->config->allowed_post_types
@@ -82,6 +87,7 @@ class Screen {
 	 * Whether the post being edited is one this browser appears for.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function allows_current_post(): bool {
 		$post_id = $this->current_post_id();
@@ -110,6 +116,7 @@ class Screen {
 	 * page it was opened from.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_host_request(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A flag about where the frame was opened from; nothing is changed by it.
@@ -123,6 +130,7 @@ class Screen {
 	 * @param string $hook      Current admin page hook suffix.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_editing( string $post_type, string $hook ): bool {
 		return in_array( $hook, self::EDIT_HOOKS, true ) && $this->is_showing( $post_type );
@@ -135,6 +143,7 @@ class Screen {
 	 * @param string $post_type Post type to test.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_showing( string $post_type ): bool {
 		if ( ! $this->config->user_is_allowed() ) {

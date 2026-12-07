@@ -22,7 +22,10 @@ use Closure;
 use Exception;
 
 /**
- * Class MediaLibrary
+ * The browser as it appears inside WordPress's media modal: the tab, and
+ * everything drawn in the iframe behind it.
+ *
+ * @since 1.0.0
  */
 class MediaLibrary {
 
@@ -48,6 +51,7 @@ class MediaLibrary {
 	 * @param Client       $client          Client the listings read through.
 	 * @param Closure|null $allowed_buckets Resolver for the bucket allow-list;
 	 *                                      empty means any bucket.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		private Config $config,
@@ -64,6 +68,7 @@ class MediaLibrary {
 	* @param array $tabs Current media uploader tabs
 	*
 	* @return array Modified tabs array
+	* @since 1.0.0
 	*/
 	public function add_media_tab( array $tabs ): array {
 		// Check if this tab should be shown for the current context
@@ -80,6 +85,7 @@ class MediaLibrary {
 	* Check if the S3 tab should be shown for the current context
 	*
 	* @return bool True if tab should be shown, false otherwise
+	* @since 1.0.0
 	*/
 	private function should_show_tab(): bool {
 		// Check if user has the required capability
@@ -106,6 +112,7 @@ class MediaLibrary {
 	* @param array $strings Current media view strings
 	*
 	* @return array Modified strings array
+	* @since 1.0.0
 	*/
 	public function add_media_view_strings( array $strings ): array {
 		// Add our tab to all media modals
@@ -122,6 +129,7 @@ class MediaLibrary {
 	* Handle the media tab content
 	*
 	* @return void
+	* @since 1.0.0
 	*/
 	public function handle_media_tab(): void {
 		// media-upload.php lets anybody with upload_files open a tab by its
@@ -141,6 +149,7 @@ class MediaLibrary {
 	 * server, so the REST routes' allow-list check never sees it.
 	 *
 	 * @return array{0: string, 1: string, 2: string} View, bucket, prefix.
+	 * @since 1.0.0
 	 */
 	private function requested(): array {
 		$view   = isset( $_GET['view'] ) ? sanitize_text_field( wp_unslash( $_GET['view'] ) ) : '';
@@ -166,6 +175,7 @@ class MediaLibrary {
 	 * @param string $bucket Bucket name.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function bucket_allowed( string $bucket ): bool {
 		if ( 1 !== preg_match( '/^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]$/i', $bucket ) ) {
@@ -181,6 +191,7 @@ class MediaLibrary {
 	 * Buckets the bucket list may show: the allow-list, when there is one
 	 *
 	 * @return string[] Empty for no restriction.
+	 * @since 1.0.0
 	 */
 	private function listable_buckets(): array {
 		return null === $this->allowed_buckets ? [] : array_values( array_map( 'strval', (array) ( $this->allowed_buckets )() ) );
@@ -190,6 +201,7 @@ class MediaLibrary {
 	* Render the main tab content
 	*
 	* @return void
+	* @since 1.0.0
 	*/
 	public function render_tab_content(): void {
 		// Load required WordPress styles and scripts
@@ -235,6 +247,7 @@ class MediaLibrary {
 	 * the look comes from.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function render_selection_bar(): void {
 		/**
@@ -273,6 +286,7 @@ class MediaLibrary {
 	* @param string $prefix The object prefix/path
 	*
 	* @return void
+	* @since 1.0.0
 	*/
 	private function display_objects_view( string $bucket, string $prefix = '' ): void {
 		// Show breadcrumbs
@@ -283,8 +297,16 @@ class MediaLibrary {
 	}
 
 	/**
-	* Enhanced ContentRendering Trait - Modify render_upload_zone() method
-	*/
+	 * The toolbar over a bucket's files: Upload Files, New Folder and Bucket
+	 * Settings, and the upload panel the first opens.
+	 *
+	 * Draws nothing on the bucket listing.
+	 *
+	 * @param string $bucket The bucket shown; the request's when empty.
+	 * @param string $prefix The folder shown, as a key prefix.
+	 *
+	 * @since 1.0.0
+	 */
 	public function render_upload_zone( string $bucket = '', string $prefix = '' ) {
 		// Fall back to the query string for any caller that still relies on it,
 		// as far as it is allowed.
@@ -363,6 +385,7 @@ class MediaLibrary {
 	 * @param string $prefix Object prefix/path.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function display_breadcrumbs( string $bucket, string $prefix = '' ): void {
 		$bucket_icon = Icon::render( 'bucket' );
@@ -445,6 +468,7 @@ class MediaLibrary {
 	* Get the URL for the buckets view
 	*
 	* @return string Buckets view URL
+	* @since 1.0.0
 	*/
 	private function get_buckets_url(): string {
 		return add_query_arg(
@@ -460,6 +484,7 @@ class MediaLibrary {
 	* Display the buckets list
 	*
 	* @return void
+	* @since 1.0.0
 	*/
 	private function display_buckets_list(): void {
 		// Create and prepare the list table
@@ -492,6 +517,7 @@ class MediaLibrary {
 	* @param string $prefix Object prefix
 	*
 	* @return void
+	* @since 1.0.0
 	*/
 	private function display_objects_list( string $bucket, string $prefix = '' ): void {
 		// Create and prepare the list table

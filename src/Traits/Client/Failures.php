@@ -18,8 +18,6 @@ use SugarCommerce\S3\Transport;
 use WP_Error;
 
 /**
- * Trait Failures
- *
  * Turning a refusal from storage into the WP_Error a REST route or a list table can use.
  *
  * Storage's own code, its words and a status a REST response can use, so
@@ -38,6 +36,7 @@ trait Failures {
 	 * @param callable $call The call.
 	 *
 	 * @return mixed What it returned, or a WP_Error.
+	 * @since 1.0.0
 	 */
 	private function attempt( callable $call ): mixed {
 		try {
@@ -60,6 +59,7 @@ trait Failures {
 	 * @param string   $fallback Words for a refusal storage gave none for.
 	 *
 	 * @return WP_Error With a `status` a REST response can use.
+	 * @since 1.0.0
 	 */
 	private function failure( WP_Error $error, string $fallback = '' ): WP_Error {
 		$data   = (array) $error->get_error_data();
@@ -99,6 +99,7 @@ trait Failures {
 	 * @param array $outcome What Bucket returned: `error`, `status`, `code`, `reason`.
 	 *
 	 * @return WP_Error
+	 * @since 1.0.0
 	 */
 	private function refused( array $outcome ): WP_Error {
 		$this->debug( 'Storage refused', $outcome['error'] ?? '' );
@@ -119,6 +120,7 @@ trait Failures {
 	 * @param string $message Why.
 	 *
 	 * @return WP_Error
+	 * @since 1.0.0
 	 */
 	private static function invalid( string $message ): WP_Error {
 		return new WP_Error( 'invalid_parameters', $message, [ 'status' => 400 ] );
@@ -131,6 +133,7 @@ trait Failures {
 	 * @param int $status Storage's status.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	private static function rest_status( int $status ): int {
 		return in_array( $status, self::REST_STATUSES, true ) ? $status : 502;
@@ -142,6 +145,7 @@ trait Failures {
 	 * @param WP_Error $error The failure.
 	 *
 	 * @return int
+	 * @since 1.0.0
 	 */
 	private static function status( WP_Error $error ): int {
 		return (int) ( ( (array) $error->get_error_data() )['status'] ?? 0 );
@@ -153,6 +157,7 @@ trait Failures {
 	 * @param WP_Error $error The failure.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function storage_code( WP_Error $error ): string {
 		return (string) ( ( (array) $error->get_error_data() )['error_code'] ?? '' );
@@ -164,6 +169,7 @@ trait Failures {
 	 * @param array $names Names.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	private static function names( array $names ): array {
 		return array_values( array_unique( array_filter( array_map( 'trim', array_map( 'strval', $names ) ) ) ) );

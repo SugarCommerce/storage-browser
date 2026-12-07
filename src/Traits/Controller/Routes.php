@@ -17,8 +17,6 @@ use SugarCommerce\S3\Models\Upload;
 use SugarCommerce\StorageBrowser\Tables\Objects;
 
 /**
- * Trait Routes
- *
  * Every route this browser answers, with its arguments and its permission check.
  *
  * Each bucket-scoped route is gated by rest_bucket_permission_check() --
@@ -33,6 +31,7 @@ trait Routes {
 	 * Register REST routes for this browser instance
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function register_rest_routes(): void {
 		$namespace = $this->get_rest_namespace();

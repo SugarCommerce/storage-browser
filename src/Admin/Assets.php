@@ -22,7 +22,10 @@ use SugarCommerce\S3\Bucket;
 use SugarCommerce\Plugin\Assets as AssetFiles;
 
 /**
- * Class Assets
+ * Decides what the browser loads on a given admin page, and hands its
+ * JavaScript the configuration it needs.
+ *
+ * @since 1.0.0
  */
 class Assets {
 
@@ -86,6 +89,7 @@ class Assets {
 	 * @param callable   $admin_hooks Resolver for the admin pages this browser loads on.
 	 * @param callable   $host_hooks  Resolver for the admin pages that open a media
 	 *                                frame of their own and want the browser in it.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		private Config $config,
@@ -105,6 +109,7 @@ class Assets {
 	 * at all. Static, because at that point there is no instance.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public static function enqueue_admin_style(): void {
 		AssetFiles::enqueue_style( Runtime::handle( 'admin' ), __FILE__, 'css/admin.css' );
@@ -116,6 +121,7 @@ class Assets {
 	 * @param string $hook Current admin page hook suffix.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function enqueue_settings_assets( string $hook ): void {
 		if ( ! $this->matches_admin_hook( $hook ) || ! $this->config->user_is_allowed() ) {
@@ -130,6 +136,7 @@ class Assets {
 	 * The browser script's handle, which also marks the browser it draws.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function browser_handle(): string {
 		return Runtime::handle( 'browser' );
@@ -141,6 +148,7 @@ class Assets {
 	 * @param string $hook Current admin page hook suffix.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function enqueue_browser_assets( string $hook ): void {
 		if ( ! $this->config->user_is_allowed() ) {
@@ -190,6 +198,7 @@ class Assets {
 	 * Filtered by `browser_global_config`; built once per instance.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	public function global_config(): array {
 		return $this->global ??= (array) $this->config->filter(
@@ -253,6 +262,7 @@ class Assets {
 	 * @param array  $value  What it is told.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function entry_script( string $handle, string $part, array $value ): string {
 		return sprintf(
@@ -273,6 +283,7 @@ class Assets {
 	 * @param string[] $deps   What it needs besides its imports.
 	 *
 	 * @return bool Whether it loaded.
+	 * @since 1.0.0
 	 */
 	private function enqueue_script( string $handle, string $entry, array $deps = [] ): bool {
 		if ( ! AssetFiles::enqueue_built_script( $handle, __FILE__, $entry, $deps ) ) {
@@ -292,6 +303,7 @@ class Assets {
 	 * @param array  $value  What it is told.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function configure( string $handle, string $part, array $value ): void {
 		if ( isset( self::$configured[ $handle ][ $part ] ) ) {
@@ -310,6 +322,7 @@ class Assets {
 	 * that opened the browser and nowhere else.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function admin_origin(): string {
 		$parts = wp_parse_url( admin_url() );
@@ -327,6 +340,7 @@ class Assets {
 	 * Whether the media frame is showing this browser's tab.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function is_own_tab(): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which tab is showing, not an action.
@@ -341,6 +355,7 @@ class Assets {
 	 * @param string $hook Hook suffix to test.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function matches_admin_hook( string $hook ): bool {
 		return in_array( $hook, ( $this->admin_hooks )(), true );
@@ -352,6 +367,7 @@ class Assets {
 	 * @param string $hook Hook suffix to test.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	private function matches_host_hook( string $hook ): bool {
 		return null !== $this->host_hooks && in_array( $hook, ( $this->host_hooks )(), true );
@@ -362,6 +378,7 @@ class Assets {
 	 * editor.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function enqueue_host_integration(): void {
 		$this->enqueue_script( Runtime::handle( 'browser-host' ), 'host', [ 'media-views' ] );
@@ -371,6 +388,7 @@ class Assets {
 	 * Load the browser's own styles and scripts, then configure them.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function enqueue_browser(): void {
 		AssetFiles::enqueue_style( Runtime::handle( 'browser' ), __FILE__, 'css/browser.css' );
@@ -385,6 +403,7 @@ class Assets {
 	 * Load the script that opens the browser from a post editor.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function enqueue_integration(): void {
 		$post_type = (string) get_post_type();
@@ -402,6 +421,7 @@ class Assets {
 	 * Hand the browser script its own configuration and translations.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function configure_browser(): void {
 		if ( ! $this->browser_loaded ) {

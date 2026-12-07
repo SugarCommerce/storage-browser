@@ -16,7 +16,10 @@ declare( strict_types=1 );
 namespace SugarCommerce\StorageBrowser\Admin;
 
 /**
- * Class Translations
+ * The strings the browser's JavaScript needs, grouped the way it reads
+ * them.
+ *
+ * @since 1.0.0
  */
 class Translations {
 
@@ -28,6 +31,7 @@ class Translations {
 	 * text domain loaded, which it is not at class-definition time.
 	 *
 	 * @return array Strings grouped by area.
+	 * @since 1.0.0
 	 */
 	public static function all(): array {
 		return [

@@ -13,10 +13,10 @@ declare( strict_types=1 );
 namespace SugarCommerce\StorageBrowser\Utils;
 
 /**
- * Class Validate
- *
  * The rules a new folder's name is held to. A renamed file's are
  * Files\Filename::problem().
+ *
+ * @since 1.0.0
  */
 class Validate {
 
@@ -26,6 +26,7 @@ class Validate {
 	 * @param string $folder_name Folder name to validate
 	 *
 	 * @return array Validation result with 'valid' boolean and 'message' string
+	 * @since 1.0.0
 	 */
 	public static function folder_name( string $folder_name ): array {
 		// Check length

@@ -10,10 +10,20 @@ import { __ } from '@wordpress/i18n';
 
 import { html } from './dom';
 
+/**
+ * A tick and "Yes", in the success colour.
+ *
+ * @return {Object} Markup.
+ */
 const yes = () =>
 	html`<span class="s3-status-success"
 		>&#10003; ${ __( 'Yes', 'sugarcommerce' ) }</span
 	>`;
+/**
+ * A cross and "No", in the error colour.
+ *
+ * @return {Object} Markup.
+ */
 const no = () =>
 	html`<span class="s3-status-error"
 		>&#10007; ${ __( 'No', 'sugarcommerce' ) }</span

@@ -22,8 +22,6 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * Trait ConnectionRoutes
- *
  * Testing the storage connection, quickly or step by step.
  *
  * @since 1.0.0
@@ -34,6 +32,7 @@ trait ConnectionRoutes {
 	 * Test the storage connection
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_connection_test() {
 		$answer = $this->connection_answer();
@@ -64,6 +63,7 @@ trait ConnectionRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response
+	 * @since 1.0.0
 	 */
 	public function rest_connection_check( WP_REST_Request $request ): WP_REST_Response {
 		$bucket = (string) $request['bucket'];
@@ -103,6 +103,7 @@ trait ConnectionRoutes {
 	 * opens on, else the one bucket it is confined to.
 	 *
 	 * @return string '' when there is none to try.
+	 * @since 1.0.0
 	 */
 	private function check_bucket(): string {
 		$bucket = (string) apply_filters( Runtime::hook( 's3_connection_test_fallback_bucket' ), '' );
@@ -119,6 +120,7 @@ trait ConnectionRoutes {
 	 * The first half of the connection test: the account and its buckets
 	 *
 	 * @return WP_REST_Response
+	 * @since 1.0.0
 	 */
 	private function connection_answer(): WP_REST_Response {
 		// Account-level ListBuckets works for admin / master tokens.

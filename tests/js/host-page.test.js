@@ -15,6 +15,12 @@ afterEach( () => {
 	delete window[ REGISTRY ];
 } );
 
+/**
+ * Post a message to the page, as the browser frame does.
+ *
+ * @param {*} data The message.
+ * @return {boolean} False when the message was cancelled.
+ */
 const post = ( data ) =>
 	window.dispatchEvent( new MessageEvent( 'message', { data } ) );
 

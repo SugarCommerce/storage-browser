@@ -13,12 +13,12 @@ declare( strict_types=1 );
 namespace SugarCommerce\StorageBrowser\Traits\Shared;
 
 /**
- * Trait Debug
- *
  * Off by default. On, every refusal from storage is reported -- what was
  * asked, and storage's own code and words -- to a callback, or to the PHP
  * error log. Nothing reported carries a header, so no signature or key can
  * reach it.
+ *
+ * @since 1.0.0
  */
 trait Debug {
 
@@ -43,6 +43,7 @@ trait Debug {
 	 * @param mixed  $data  Detail.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	protected function debug( string $title, $data = null ): void {
 		if ( ! $this->debug ) {
@@ -65,6 +66,7 @@ trait Debug {
 	 * @param bool $enable Whether to report.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function set_debug( bool $enable ): self {
 		$this->debug = $enable;
@@ -78,6 +80,7 @@ trait Debug {
 	 * @param callable $callback Receives the title and the detail.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function set_debug_callback( callable $callback ): self {
 		$this->debug_callback = $callback;

@@ -22,7 +22,9 @@ use RuntimeException;
 use WP_CLI;
 
 /**
- * Class Commands
+ * The WP-CLI commands, for both platforms: presentation and flag handling.
+ *
+ * @since 1.0.0
  */
 class Commands {
 
@@ -45,6 +47,7 @@ class Commands {
 	 *
 	 * @param Files  $store  Host plugin's file table.
 	 * @param Client $client Configured S3 client.
+	 * @since 1.0.0
 	 */
 	public function __construct( Files $store, Client $client ) {
 		$this->store  = $store;
@@ -75,6 +78,7 @@ class Commands {
 	 * @param array $assoc_args Flags.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function verify( array $args, array $assoc_args ): void {
 		$format = (string) ( $assoc_args['format'] ?? 'table' );
@@ -147,6 +151,7 @@ class Commands {
 	 * @param array $assoc_args Flags.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function manifest( array $args, array $assoc_args ): void {
 		$manifest = $this->runner->manifest();
@@ -207,6 +212,7 @@ class Commands {
 	 * @param array $assoc_args Flags.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	public function assign( array $args, array $assoc_args ): void {
 		$path    = (string) ( $args[0] ?? '' );
@@ -312,6 +318,7 @@ class Commands {
 	 * @param string $mode    One of the Files mode constants.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function report( array $planned, string $mode ): void {
 		foreach ( $planned['unmatched'] as $reference ) {
@@ -376,6 +383,7 @@ class Commands {
 	 * @param string   $format  Output format.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function rows( array $rows, array $columns, string $format ): void {
 		\WP_CLI\Utils\format_items( $format, $rows, $columns );

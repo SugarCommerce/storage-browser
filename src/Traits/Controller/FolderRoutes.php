@@ -19,8 +19,6 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * Trait FolderRoutes
- *
  * Folders, which S3 does not have: listing, creating and deleting prefixes.
  *
  * @since 1.0.0
@@ -38,6 +36,7 @@ trait FolderRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_list_folders( WP_REST_Request $request ) {
 		$bucket = (string) $request['bucket'];
@@ -71,6 +70,7 @@ trait FolderRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_create_folder( WP_REST_Request $request ) {
 		$bucket      = (string) $request['bucket'];
@@ -106,6 +106,7 @@ trait FolderRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_delete_folder( WP_REST_Request $request ) {
 		$bucket      = (string) $request['bucket'];
@@ -143,6 +144,7 @@ trait FolderRoutes {
 	 * @param array $data Deletion result data.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function format_folder_deletion_message( array $data ): string {
 		if ( ! empty( $data['deleted_count'] ) ) {

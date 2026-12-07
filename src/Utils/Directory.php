@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\StorageBrowser\Utils;
 
 /**
- * Class Directory
- *
  * Handles directory/folder-related operations
+ *
+ * @since 1.0.0
  */
 class Directory {
 
@@ -28,6 +28,7 @@ class Directory {
 	 * @param string $prefix Prefix (folder path)
 	 *
 	 * @return string Folder name
+	 * @since 1.0.0
 	 */
 	public static function name( string $prefix ): string {
 		$prefix = rtrim( $prefix, '/' );
@@ -42,6 +43,7 @@ class Directory {
 	 * @param string $path Current path
 	 *
 	 * @return string Parent directory path
+	 * @since 1.0.0
 	 */
 	public static function parent( string $path ): string {
 		$path       = rtrim( $path, '/' );
@@ -60,6 +62,7 @@ class Directory {
 	 * @param string $prefix Full path prefix
 	 *
 	 * @return array Array of path segments with names and full paths
+	 * @since 1.0.0
 	 */
 	public static function breadcrumbs( string $prefix ): array {
 		$prefix       = rtrim( $prefix, '/' );
@@ -89,6 +92,7 @@ class Directory {
 	 * @param bool   $with_trailing_slash Whether to include trailing slash
 	 *
 	 * @return string Directory prefix
+	 * @since 1.0.0
 	 */
 	public static function prefix( string $object_key, bool $with_trailing_slash = true ): string {
 		$prefix_parts = explode( '/', $object_key );
@@ -113,6 +117,7 @@ class Directory {
 	 * @param string $object_key The full object key (path + filename)
 	 *
 	 * @return string Directory path with trailing slash, or empty string for root
+	 * @since 1.0.0
 	 */
 	public static function get_directory_path( string $object_key ): string {
 		$directory_path = dirname( $object_key );
@@ -131,6 +136,7 @@ class Directory {
 	 * @param string $new_filename New filename (without path)
 	 *
 	 * @return string New object key
+	 * @since 1.0.0
 	 */
 	public static function build_rename_key( string $current_key, string $new_filename ): string {
 		$directory_path = self::get_directory_path( $current_key );
@@ -149,6 +155,7 @@ class Directory {
 	 * @param string $target_prefix Folder to move it into; '' means the root.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function build_move_key( string $current_key, string $target_prefix ): string {
 		$filename = self::name( $current_key );
@@ -172,6 +179,7 @@ class Directory {
 	 * @param string $new_filename New filename
 	 *
 	 * @return bool True if the keys would be the same
+	 * @since 1.0.0
 	 */
 	public static function is_rename_same_key( string $current_key, string $new_filename ): bool {
 		$new_key = self::build_rename_key( $current_key, $new_filename );
@@ -186,6 +194,7 @@ class Directory {
 	 * @param string $folder_name    Folder name to append
 	 *
 	 * @return string Full folder key with trailing slash
+	 * @since 1.0.0
 	 */
 	public static function build_folder_key( string $current_prefix, string $folder_name ): string {
 		// Build the full folder key
@@ -204,6 +213,7 @@ class Directory {
 	 * @param string $folder_path Folder path to normalize
 	 *
 	 * @return string Normalized folder path with trailing slash
+	 * @since 1.0.0
 	 */
 	public static function normalize( string $folder_path ): string {
 		return rtrim( $folder_path, '/' ) . '/';
@@ -215,6 +225,7 @@ class Directory {
 	 * @param string $path Path to analyze
 	 *
 	 * @return int Depth level (0 for root)
+	 * @since 1.0.0
 	 */
 	public static function depth( string $path ): int {
 		$path = trim( $path, '/' );

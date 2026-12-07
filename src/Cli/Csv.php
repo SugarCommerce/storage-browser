@@ -26,7 +26,9 @@ namespace SugarCommerce\StorageBrowser\Cli;
 use InvalidArgumentException;
 
 /**
- * Class Csv
+ * Reads the file-assignment CSV: one row per file.
+ *
+ * @since 1.0.0
  */
 class Csv {
 
@@ -56,6 +58,7 @@ class Csv {
 	 *         Files grouped by reference, in the order the file listed them.
 	 *
 	 * @throws InvalidArgumentException When the file cannot be read or lacks required columns.
+	 * @since 1.0.0
 	 */
 	public static function grouped( string $path ): array {
 		if ( ! is_readable( $path ) ) {
@@ -129,6 +132,7 @@ class Csv {
 	 * @return array{reference: int, reference_name: string, file_name: int, file_path: int}
 	 *
 	 * @throws InvalidArgumentException When a required column is absent.
+	 * @since 1.0.0
 	 */
 	private static function columns( array $header ): array {
 		$found = [];
@@ -181,6 +185,7 @@ class Csv {
 	 * @param int   $index Column index.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function field( array $row, int $index ): string {
 		return trim( (string) ( $row[ $index ] ?? '' ) );

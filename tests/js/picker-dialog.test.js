@@ -30,7 +30,20 @@ const LISTINGS = {
 	},
 };
 
+/**
+ * Wait for the promises already queued to settle.
+ *
+ * @return {Promise<void>} Settles on the next turn of the event loop.
+ */
 const settle = () => new Promise( ( resolve ) => setTimeout( resolve, 0 ) );
+
+/**
+ * Press a key in a field.
+ *
+ * @param {Element} input The field.
+ * @param {string}  name  The key, such as `Enter`.
+ * @return {boolean} False when the press was cancelled.
+ */
 const key = ( input, name ) =>
 	input.dispatchEvent(
 		new KeyboardEvent( 'keydown', {

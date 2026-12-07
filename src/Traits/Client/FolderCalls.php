@@ -18,8 +18,6 @@ use SugarCommerce\StorageBrowser\Utils\Directory;
 use WP_Error;
 
 /**
- * Trait FolderCalls
- *
  * Folders, which S3 does not have: an empty marker object to make one, every key under a prefix to delete one.
  *
  * @since 1.0.0
@@ -33,6 +31,7 @@ trait FolderCalls {
 	 * @param string $folder_path The folder's key, ending in `/`.
 	 *
 	 * @return array{bucket: string, folder_path: string, created?: bool, existed?: bool}|WP_Error
+	 * @since 1.0.0
 	 */
 	public function create_folder( string $bucket, string $folder_path ): array|WP_Error {
 		if ( '' === $bucket || '' === $folder_path ) {
@@ -88,6 +87,7 @@ trait FolderCalls {
 	 *
 	 * @return array{folder_path: string, total_requested: int, success_count: int, error_count: int, deleted_objects: array, failed_objects: array}|WP_Error
 	 *         `folder_batch_delete_partial_failure` when some keys stayed.
+	 * @since 1.0.0
 	 */
 	public function delete_folder( string $bucket, string $folder_path ): array|WP_Error {
 		$folder = Directory::normalize( $folder_path );

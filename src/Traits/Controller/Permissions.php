@@ -19,8 +19,6 @@ use WP_Error;
 use WP_REST_Request;
 
 /**
- * Trait Permissions
- *
  * Who may call a route, which buckets it may name, and what its arguments may hold.
  *
  * @since 1.0.0
@@ -37,6 +35,7 @@ trait Permissions {
 	 * would break legitimate clients using application passwords.
 	 *
 	 * @return bool|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_permission_check() {
 		if ( ! current_user_can( $this->capability ) ) {
@@ -61,6 +60,7 @@ trait Permissions {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return bool|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_bucket_permission_check( WP_REST_Request $request ) {
 		$allowed = $this->rest_permission_check();
@@ -93,6 +93,7 @@ trait Permissions {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return bool|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_settings_permission_check( WP_REST_Request $request ) {
 		$allowed = $this->rest_bucket_permission_check( $request );
@@ -130,6 +131,7 @@ trait Permissions {
 	 * @param string $bucket Bucket name from the request
 	 *
 	 * @return bool True if the bucket may be used
+	 * @since 1.0.0
 	 */
 	protected function is_bucket_allowed( string $bucket ): bool {
 		if ( '' === $bucket ) {
@@ -158,6 +160,7 @@ trait Permissions {
 	 * @param mixed $value Raw value.
 	 *
 	 * @return bool|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_validate_bucket( $value ) {
 		if ( ! is_string( $value ) || ! $this->is_bucket_allowed( $value ) ) {
@@ -182,6 +185,7 @@ trait Permissions {
 	 * @param mixed $value Raw value.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function rest_sanitize_object_key( $value ): string {
 		if ( ! is_scalar( $value ) ) {
@@ -200,6 +204,7 @@ trait Permissions {
 	 * @param mixed $value Raw value.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function rest_sanitize_text( $value ): string {
 		if ( ! is_scalar( $value ) ) {

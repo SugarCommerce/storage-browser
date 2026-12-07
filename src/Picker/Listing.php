@@ -26,6 +26,8 @@ use WP_Error;
  * SEARCH_PAGES requests before it hands back what it found with a token to
  * carry on from, so a bucket of millions of keys costs a few seconds, not
  * a timeout.
+ *
+ * @since 1.0.0
  */
 final class Listing {
 
@@ -54,6 +56,7 @@ final class Listing {
 	 * @param string $token  Where the previous page stopped.
 	 *
 	 * @return array{bucket: string, prefix: string, search: string, folders: array<int, array{name: string, prefix: string}>, objects: array<int, array<string, mixed>>, truncated: bool, continuation_token: string}|WP_Error
+	 * @since 1.0.0
 	 */
 	public static function browse( Client $client, string $bucket, string $prefix = '', string $search = '', string $token = '' ): array|WP_Error {
 		$prefix = '' === trim( $prefix, '/' ) ? '' : trim( $prefix, '/' ) . '/';
@@ -73,6 +76,7 @@ final class Listing {
 	 * @param string $token  Where the previous page stopped.
 	 *
 	 * @return array<string, mixed>|WP_Error
+	 * @since 1.0.0
 	 */
 	private static function folder( Client $client, string $bucket, string $prefix, string $token ): array|WP_Error {
 		// Fresh, not from the browser's hour-long cache: a picker is opened
@@ -111,6 +115,7 @@ final class Listing {
 	 * @param string $token  Where the previous answer stopped.
 	 *
 	 * @return array<string, mixed>|WP_Error
+	 * @since 1.0.0
 	 */
 	private static function search( Client $client, string $bucket, string $prefix, string $search, string $token ): array|WP_Error {
 		$found = [];
@@ -153,6 +158,7 @@ final class Listing {
 	 * @param string $search The words.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public static function matches( string $name, string $search ): bool {
 		foreach ( preg_split( '/\s+/u', $search, -1, PREG_SPLIT_NO_EMPTY ) ?: [] as $word ) {
@@ -171,6 +177,7 @@ final class Listing {
 	 * @param S3Object $object The file.
 	 *
 	 * @return array{key: string, name: string, size: int, size_label: string, modified: string, modified_label: string, mime_type: string, category: string, address: string}
+	 * @since 1.0.0
 	 */
 	public static function object( string $bucket, S3Object $object ): array {
 		return [

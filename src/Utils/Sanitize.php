@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\StorageBrowser\Utils;
 
 /**
- * Class Sanitize
- *
  * Handles sanitization of S3 credentials and configuration values
+ *
+ * @since 1.0.0
  */
 class Sanitize {
 
@@ -33,6 +33,7 @@ class Sanitize {
 	 * @param string $value Value to slug.
 	 *
 	 * @return string Slug, or '' if nothing usable remained.
+	 * @since 1.0.0
 	 */
 	public static function slug( string $value ): string {
 		return trim( strtolower( (string) preg_replace( '/[^A-Za-z0-9]+/', '-', $value ) ), '-' );
@@ -43,6 +44,7 @@ class Sanitize {
 	 *
 	 * @param int $minutes Minutes to validate
 	 * @return int Validated minutes value (1-10080)
+	 * @since 1.0.0
 	 */
 	public static function minutes( int $minutes ): int {
 		return max( 1, min( $minutes, 10080 ) );

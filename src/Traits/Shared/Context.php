@@ -13,10 +13,10 @@ declare( strict_types=1 );
 namespace SugarCommerce\StorageBrowser\Traits\Shared;
 
 /**
- * Trait Context
- *
  * Which integration an instance serves -- 'edd', 'woocommerce' -- so two on
  * one site keep their own caches and upload rules.
+ *
+ * @since 1.0.0
  */
 trait Context {
 
@@ -33,6 +33,7 @@ trait Context {
 	 * @param string|null $context Context identifier.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public function set_context( ?string $context ): self {
 		$this->context = $context;
@@ -44,6 +45,7 @@ trait Context {
 	 * The context, or null.
 	 *
 	 * @return string|null
+	 * @since 1.0.0
 	 */
 	public function get_context(): ?string {
 		return $this->context;
@@ -53,6 +55,7 @@ trait Context {
 	 * Whether there is one.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function has_context(): bool {
 		return null !== $this->context;

@@ -18,8 +18,6 @@ use SugarCommerce\StorageBrowser\Utils\Runtime;
 use WP_Error;
 
 /**
- * Trait ObjectCalls
- *
  * A page of what is in a bucket, and changing one object: exists, delete, rename.
  *
  * @since 1.0.0
@@ -48,6 +46,7 @@ trait ObjectCalls {
 	 * @param bool   $use_cache          Whether a cached page will do.
 	 *
 	 * @return array{objects: array<int, S3Object>, prefixes: array<int, string>, truncated: bool, continuation_token: string}|WP_Error
+	 * @since 1.0.0
 	 */
 	public function get_objects(
 		string $bucket,
@@ -100,6 +99,7 @@ trait ObjectCalls {
 	 * @return array{exists: bool, size: int, mime_type: string}|WP_Error Any
 	 *         answer but "found" and "not found" is an error: it says nothing
 	 *         about the object.
+	 * @since 1.0.0
 	 */
 	public function object_exists( string $bucket, string $object_key, bool $use_cache = true ): array|WP_Error {
 		if ( '' === $bucket || '' === $object_key ) {
@@ -147,6 +147,7 @@ trait ObjectCalls {
 	 * @param string $object_key Object key.
 	 *
 	 * @return true|WP_Error
+	 * @since 1.0.0
 	 */
 	public function delete_object( string $bucket, string $object_key ): true|WP_Error {
 		$deleted = $this->attempt( fn() => $this->bucket( $bucket )->delete( $object_key ) );
@@ -169,6 +170,7 @@ trait ObjectCalls {
 	 * @param string $target_key Key it gets.
 	 *
 	 * @return array{source_key: string, target_key: string, warning?: string}|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rename_object( string $bucket, string $source_key, string $target_key ): array|WP_Error {
 		$copied = $this->attempt( fn() => $this->bucket( $bucket )->copy( $source_key, $target_key ) );
@@ -204,6 +206,7 @@ trait ObjectCalls {
 	 * @param bool   $use_cache Whether a cached page will do.
 	 *
 	 * @return array{objects: array, prefixes: array<int, string>, truncated: bool, next_token: string}|WP_Error
+	 * @since 1.0.0
 	 */
 	private function listing( string $bucket, int $max_keys, string $prefix, string $delimiter, string $token, bool $use_cache ): array|WP_Error {
 		$key    = $this->cache->key(
@@ -242,6 +245,7 @@ trait ObjectCalls {
 	 * @param array<int, string> $keys   Object keys.
 	 *
 	 * @return array{deleted: array<int, string>, errors: array<int, array{key: string, code: string, message: string}>}
+	 * @since 1.0.0
 	 */
 	private function delete_keys( string $bucket, array $keys ): array {
 		$batch = $this->attempt( fn() => $this->bucket( $bucket )->delete_many( $keys ) );

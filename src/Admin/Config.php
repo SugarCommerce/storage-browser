@@ -20,7 +20,10 @@ namespace SugarCommerce\StorageBrowser\Admin;
 use SugarCommerce\StorageBrowser\Utils\Runtime;
 
 /**
- * Class Config
+ * What one browser instance is: which provider, which bucket, who may use
+ * it, and which context it belongs to.
+ *
+ * @since 1.0.0
  */
 class Config {
 
@@ -33,6 +36,7 @@ class Config {
 	 * @param string      $default_bucket     Bucket it opens on.
 	 * @param array       $allowed_post_types Post types it appears for; empty means all.
 	 * @param string|null $context            Which integration this instance serves.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		public readonly string $provider_id,
@@ -48,6 +52,7 @@ class Config {
 	 * Whether this instance belongs to a particular integration.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function has_context(): bool {
 		return null !== $this->context;
@@ -60,6 +65,7 @@ class Config {
 	 * REST route bases, asset handles or media tab ids.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function hook_suffix(): string {
 		return $this->has_context() ? $this->provider_id . '_' . $this->context : $this->provider_id;
@@ -75,6 +81,7 @@ class Config {
 	 * render its browser into the other's.
 	 *
 	 * @return string `sugarcommerce_storage_browser_tab_r2_edd` unprefixed.
+	 * @since 1.0.0
 	 */
 	public function tab_id(): string {
 		return Runtime::key( 'tab_' . $this->hook_suffix() );
@@ -84,6 +91,7 @@ class Config {
 	 * Whether the current user may use this browser.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function user_is_allowed(): bool {
 		return current_user_can( $this->capability );
@@ -100,6 +108,7 @@ class Config {
 	 * @param mixed  ...$args  Extra arguments for the filter.
 	 *
 	 * @return mixed Filtered value.
+	 * @since 1.0.0
 	 */
 	public function filter( string $name, $value, ...$args ) {
 		$args[] = $this->context;

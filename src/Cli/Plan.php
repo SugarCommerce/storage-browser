@@ -19,7 +19,9 @@ namespace SugarCommerce\StorageBrowser\Cli;
 use SugarCommerce\S3\Address;
 
 /**
- * Class Plan
+ * Works out what a post's file list becomes, without writing anything.
+ *
+ * @since 1.0.0
  */
 class Plan {
 
@@ -66,6 +68,7 @@ class Plan {
 	 * @param string                                        $mode     One of the Files mode constants.
 	 *
 	 * @return self
+	 * @since 1.0.0
 	 */
 	public static function build( array $existing, array $incoming, string $mode ): self {
 		$plan = new self();
@@ -94,6 +97,7 @@ class Plan {
 	 * Whether applying this plan would change anything.
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function changes(): bool {
 		return $this->added || $this->repointed || $this->removed;
@@ -106,6 +110,7 @@ class Plan {
 	 * @param array $incoming Incoming files.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function append( array $existing, array $incoming ): void {
 		$this->files = $existing;
@@ -136,6 +141,7 @@ class Plan {
 	 * @param array $incoming Incoming files.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function sync( array $existing, array $incoming ): void {
 		$claimed = [];
@@ -189,6 +195,7 @@ class Plan {
 	 * @param array $incoming Incoming files.
 	 *
 	 * @return void
+	 * @since 1.0.0
 	 */
 	private function replace( array $existing, array $incoming ): void {
 		$this->files = $incoming;
@@ -218,6 +225,7 @@ class Plan {
 	 * @param array $files Files.
 	 *
 	 * @return array
+	 * @since 1.0.0
 	 */
 	private function dedupe( array $files ): array {
 		$seen = [];
@@ -244,6 +252,7 @@ class Plan {
 	 * @param array $files Files.
 	 *
 	 * @return string[]
+	 * @since 1.0.0
 	 */
 	private function paths( array $files ): array {
 		return array_map(
@@ -258,6 +267,7 @@ class Plan {
 	 * @param string $name File name.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function key( string $name ): string {
 		return strtolower( trim( $name ) );

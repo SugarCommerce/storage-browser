@@ -35,6 +35,8 @@ use SugarCommerce\StorageBrowser\Utils\Runtime;
  * The same picker is offered to other packages as a "file source" --
  * {@see source()} -- in a shape that names no class of this package, so a
  * field library can show the button without depending on this one.
+ *
+ * @since 1.0.0
  */
 final class Picker {
 
@@ -51,6 +53,7 @@ final class Picker {
 	 * @param Config     $config  The browser's configuration.
 	 * @param Controller $rest    Its REST routes, which the picker calls.
 	 * @param Closure    $buckets Resolves the buckets the browser is confined to.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		private Config $config,
@@ -66,6 +69,7 @@ final class Picker {
 	 * `window.sugarcommerceFileSources`, which every plugin's copy writes to.
 	 *
 	 * @return string `sugarcommerce_storage_browser_r2_shop` unprefixed.
+	 * @since 1.0.0
 	 */
 	public function id(): string {
 		return Runtime::key( $this->config->hook_suffix() );
@@ -75,6 +79,7 @@ final class Picker {
 	 * What the button and the dialog are called.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function label(): string {
 		return (string) $this->config->filter(
@@ -89,6 +94,7 @@ final class Picker {
 	 * The script's handle.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public static function handle(): string {
 		return Runtime::handle( 'picker' );
@@ -98,6 +104,7 @@ final class Picker {
 	 * What the script is told about this picker.
 	 *
 	 * @return array{label: string, restUrl: string, nonce: string, defaultBucket: string, buckets: array<int, array{name: string}>, icons: array<string, string>}
+	 * @since 1.0.0
 	 */
 	public function config(): array {
 		$confined = array_values( array_unique( array_filter( array_map( 'strval', ( $this->buckets )() ) ) ) );
@@ -127,6 +134,7 @@ final class Picker {
 	 * handle, so another plugin's copy on the page keeps its own.
 	 *
 	 * @return bool Whether it is loaded: false when the user may not use the browser.
+	 * @since 1.0.0
 	 */
 	public function enqueue(): bool {
 		if ( ! $this->config->user_is_allowed() ) {
@@ -175,6 +183,7 @@ final class Picker {
 	 * }
 	 *
 	 * @return string The button's markup; '' when the user may not use the browser.
+	 * @since 1.0.0
 	 */
 	public function button( string $input, array $args = [] ): string {
 		if ( ! $this->enqueue() ) {
@@ -222,6 +231,7 @@ final class Picker {
 	 * an `s3://bucket/key` it would otherwise drop.
 	 *
 	 * @return array{id: string, label: string, icon: string, enqueue: callable(): bool, protocols: string[]}
+	 * @since 1.0.0
 	 */
 	public function source(): array {
 		return [
@@ -239,6 +249,7 @@ final class Picker {
 	 * @param string $returns What was asked for.
 	 *
 	 * @return string address, path or key.
+	 * @since 1.0.0
 	 */
 	public static function returns( string $returns ): string {
 		return in_array( $returns, [ 'address', 'path', 'key' ], true ) ? $returns : 'address';

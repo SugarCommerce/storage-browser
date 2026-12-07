@@ -16,9 +16,9 @@ declare( strict_types=1 );
 namespace SugarCommerce\StorageBrowser\Utils;
 
 /**
- * Class Timestamp
- *
  * Simple timestamp operations
+ *
+ * @since 1.0.0
  */
 class Timestamp {
 
@@ -28,6 +28,7 @@ class Timestamp {
 	 * @param int $minutes Minutes from now
 	 *
 	 * @return int Future timestamp
+	 * @since 1.0.0
 	 */
 	public static function in_minutes( int $minutes ): int {
 		return time() + ( $minutes * 60 );

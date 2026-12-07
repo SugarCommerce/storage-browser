@@ -18,8 +18,6 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * Trait CorsRoutes
- *
  * A bucket's CORS rules: set for browser uploads, or removed.
  *
  * @since 1.0.0
@@ -32,6 +30,7 @@ trait CorsRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_setup_cors( WP_REST_Request $request ) {
 		$bucket = (string) $request['bucket'];
@@ -90,6 +89,7 @@ trait CorsRoutes {
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return WP_REST_Response|WP_Error
+	 * @since 1.0.0
 	 */
 	public function rest_delete_cors( WP_REST_Request $request ) {
 		$bucket = (string) $request['bucket'];

@@ -22,6 +22,8 @@ use SugarCommerce\Storage\Files\Mime;
  * One file in a listing, as the browser shows it: its name, size and date
  * formatted, its type, the data attributes the scripts read, and whether it
  * is hidden from the listing at all.
+ *
+ * @since 1.0.0
  */
 class S3Object {
 
@@ -65,6 +67,7 @@ class S3Object {
 	 * Build one from a line of S3\Bucket::list().
 	 *
 	 * @param array{key?: string, size?: int, last_modified?: string, etag?: string, storage_class?: string} $data The listed object.
+	 * @since 1.0.0
 	 */
 	public function __construct( array $data ) {
 		$this->key           = (string) ( $data['key'] ?? '' );
@@ -81,6 +84,7 @@ class S3Object {
 	 * @param string $current_prefix The current prefix/path being browsed
 	 *
 	 * @return bool True if the object should be excluded, false otherwise
+	 * @since 1.0.0
 	 */
 	public function should_be_excluded( string $current_prefix = '' ): bool {
 		// Always exclude objects with empty keys
@@ -143,6 +147,7 @@ class S3Object {
 	 * Get HTML data attributes for modal/JavaScript use
 	 *
 	 * @return string HTML data attributes string
+	 * @since 1.0.0
 	 */
 	public function get_data_attributes(): string {
 		$data_attrs = [
@@ -177,6 +182,7 @@ class S3Object {
 	 * Get object filename (without path)
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_filename(): string {
 		return Filename::basename( $this->key );
@@ -185,6 +191,7 @@ class S3Object {
 	 * Get object key
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_key(): string {
 		return $this->key;
@@ -196,6 +203,7 @@ class S3Object {
 	 * @param int  $precision Number of decimal places for formatted size
 	 *
 	 * @return string|int Formatted size string or raw bytes
+	 * @since 1.0.0
 	 */
 	public function get_size( bool $formatted = false, int $precision = 2 ) {
 		return $formatted ? size_format( $this->size, $precision ) : $this->size;
@@ -207,6 +215,7 @@ class S3Object {
 	 * @param string $format    PHP date format for formatted output
 	 *
 	 * @return string Raw timestamp or formatted date
+	 * @since 1.0.0
 	 */
 	public function get_last_modified( bool $formatted = false, string $format = 'Y-m-d H:i:s' ): string {
 		if ( ! $formatted ) {
@@ -223,6 +232,7 @@ class S3Object {
 	 * Get MIME type
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_mime_type(): string {
 		return Mime::of( $this->get_filename() );
@@ -231,6 +241,7 @@ class S3Object {
 	 * Get file category (image, video, audio, document, archive, other)
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_category(): string {
 		return Mime::category( $this->get_filename() );
@@ -240,6 +251,7 @@ class S3Object {
 	 * Get ETag (already cleaned of quotes)
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_etag(): string {
 		return $this->etag;
@@ -248,6 +260,7 @@ class S3Object {
 	 * Get MD5 checksum with caveats
 	 *
 	 * @return string|null MD5 hash if available and reliable, null otherwise
+	 * @since 1.0.0
 	 */
 	public function get_md5_checksum(): ?string {
 		if ( empty( $this->etag ) ) {
@@ -267,6 +280,7 @@ class S3Object {
 	 * Get storage class
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	public function get_storage_class(): string {
 		return $this->storage_class;
@@ -275,6 +289,7 @@ class S3Object {
 	 * Check if this is a multipart upload
 	 *
 	 * @return bool
+	 * @since 1.0.0
 	 */
 	public function is_multipart(): bool {
 		return ! empty( $this->etag ) && strpos( $this->etag, '-' ) !== false;
@@ -283,6 +298,7 @@ class S3Object {
 	 * Get multipart information if applicable
 	 *
 	 * @return array|null Array with parts info if multipart, null otherwise
+	 * @since 1.0.0
 	 */
 	public function get_multipart_info(): ?array {
 		if ( ! $this->is_multipart() ) {
