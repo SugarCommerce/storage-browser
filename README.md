@@ -422,7 +422,7 @@ differs from what was committed.
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 * `sugarcommerce/s3`, `sugarcommerce/storage`, `sugarcommerce/support` and `sugarcommerce/plugin`
 * Credentials for an S3-compatible provider, and a CORS rule on the bucket for uploads from the browser
 * Node 22 or later, only to change the scripts
