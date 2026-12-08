@@ -141,6 +141,19 @@ and the frame stays open with the selection still in it. On the edit screens of
 the `product` and `download` post types the browser fills the downloadable-files
 table itself.
 
+A page whose media frames are opened by sugarcommerce/fields' file fields needs
+no script of its own: name the address's scheme and the words for a frame
+opened from another kind of field, and the field that opened the frame is
+given `{scheme}{bucket}/{key}` — a list of attachments each file chosen — while
+a frame opened from an image field says so and stays open.
+
+```php
+$browser->set_host_hook( $hook, [
+	'scheme'      => 's3://',
+	'wrong_field' => __( 'Files from storage go in a file field.', 'my-plugin' ),
+] );
+```
+
 ### Uploads need CORS
 
 Uploading from the browser is a cross-origin request, so the bucket has to allow

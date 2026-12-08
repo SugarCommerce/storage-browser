@@ -89,6 +89,8 @@ class Assets {
 	 * @param callable   $admin_hooks Resolver for the admin pages this browser loads on.
 	 * @param callable   $host_hooks  Resolver for the admin pages that open a media
 	 *                                frame of their own and want the browser in it.
+	 * @param callable   $host_fields Resolver for where a chosen file goes on them,
+	 *                                when field kit file fields open the frames.
 	 * @since 1.0.0
 	 */
 	public function __construct(
@@ -96,7 +98,8 @@ class Assets {
 		private Screen $screen,
 		private Controller $rest,
 		private $admin_hooks,
-		private $host_hooks = null
+		private $host_hooks = null,
+		private $host_fields = null
 	) {
 	}
 
@@ -381,7 +384,12 @@ class Assets {
 	 * @since 1.0.0
 	 */
 	private function enqueue_host_integration(): void {
-		$this->enqueue_script( Runtime::handle( 'browser-host' ), 'host', [ 'media-views' ] );
+		$handle = Runtime::handle( 'browser-host' );
+		$fields = null !== $this->host_fields ? ( $this->host_fields )() : [];
+
+		if ( $this->enqueue_script( $handle, 'host', [ 'media-views' ] ) && [] !== $fields ) {
+			$this->configure( $handle, 'host', [ 'fields' => $fields ] );
+		}
 	}
 
 	/**

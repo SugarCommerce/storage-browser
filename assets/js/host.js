@@ -15,11 +15,19 @@
 
 import domReady from '@wordpress/dom-ready';
 
+import { hostConfig } from './lib/config';
+import { fieldKitHost } from './lib/field-host';
 import { addBrowserTab, closeFrame, listenForInserts } from './lib/host-page';
 
 let lastFrame = null;
 
 domReady( () => {
+	const fields = hostConfig().fields;
+
+	if ( fields && fields.scheme && ! window.S3BrowserHost ) {
+		window.S3BrowserHost = fieldKitHost( fields );
+	}
+
 	listenForInserts( ( files ) => {
 		const host = window.S3BrowserHost;
 

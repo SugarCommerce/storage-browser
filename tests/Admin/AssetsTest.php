@@ -86,4 +86,39 @@ final class AssetsTest extends TestCase {
 		$this->assertContains( 'wp-api-fetch', $script['deps'] );
 		$this->assertSame( 'sugarcommerce', $script['translations'] );
 	}
+
+	/**
+	 * A host page whose frames field kit file fields open is told the
+	 * address's scheme and the words for another kind of field; one that
+	 * defines its own host is told nothing more.
+	 */
+	public function test_a_host_page_of_file_fields_is_told_where_files_go(): void {
+		$browser = new Browser( Account::r2( 'account123' ), 'key', 'secret', [], 'files', 'upload_files', 'shop' );
+		$assets  = ( new ReflectionProperty( Browser::class, 'assets' ) )->getValue( $browser );
+		$handle  = 'sugarcommerce-storage-browser-browser-host';
+
+		$browser->set_host_hook(
+			'toplevel_page_shop',
+			[
+				'scheme'      => 's3://',
+				'wrong_field' => 'Open it from a file field.',
+			]
+		);
+		$assets->enqueue_browser_assets( 'toplevel_page_shop' );
+
+		$this->assertTrue( self::loaded( $handle ) );
+
+		$inline = implode( "\n", self::inline( $handle ) );
+
+		$this->assertStringContainsString( '["host"]={"fields":{"scheme":"s3:\/\/","wrong_field":"Open it from a file field."}}', $inline );
+
+		wp_test_reset_scripts();
+		( new ReflectionProperty( Assets::class, 'configured' ) )->setValue( null, [] );
+
+		$browser->set_host_hook( 'toplevel_page_shop' );
+		$assets->enqueue_browser_assets( 'toplevel_page_shop' );
+
+		$this->assertTrue( self::loaded( $handle ) );
+		$this->assertStringNotContainsString( '["host"]', implode( "\n", self::inline( $handle ) ) );
+	}
 }

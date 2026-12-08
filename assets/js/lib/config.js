@@ -71,6 +71,17 @@ export function browserConfig() {
 }
 
 /**
+ * A host page's configuration: `fields`, where a chosen file goes when the
+ * page's media frames are opened by field kit file fields
+ * (Browser::set_host_hook()).
+ *
+ * @return {Object} The host's part.
+ */
+export function hostConfig() {
+	return entryFor().host || {};
+}
+
+/**
  * One of the browser's filterable strings.
  *
  * @param {string} group A group in Admin\Translations::all().

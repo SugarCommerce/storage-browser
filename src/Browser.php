@@ -77,6 +77,16 @@ class Browser {
 	private array $host_hooks = [];
 
 	/**
+	 * Where a chosen file goes on a host page whose media frames a field
+	 * kit's file field opens: its address's scheme and the words for a
+	 * frame opened from another kind of field. Empty for a page that says
+	 * so itself (window.S3BrowserHost).
+	 *
+	 * @var array{scheme?: string, wrong_field?: string}
+	 */
+	private array $host_fields = [];
+
+	/**
 	 * Screen tests.
 	 *
 	 * @var Screen
@@ -176,7 +186,7 @@ class Browser {
 		);
 
 		$this->screen    = new Screen( $this->config );
-		$this->assets    = new Assets( $this->config, $this->screen, $this->rest, fn(): array => $this->admin_hook, fn(): array => $this->host_hooks );
+		$this->assets    = new Assets( $this->config, $this->screen, $this->rest, fn(): array => $this->admin_hook, fn(): array => $this->host_hooks, fn(): array => $this->host_fields );
 		$this->media     = new MediaLibrary( $this->config, $this->screen, $this->assets, $this->client, fn(): array => $this->get_allowed_buckets() );
 
 		$this->register_hooks();
@@ -323,12 +333,29 @@ class Browser {
 	 *         }
 	 *     };
 	 *
-	 * @param string|string[] $hook Admin page hook suffix, or several.
+	 * Or, for a page whose frames are opened by sugarcommerce/fields' file
+	 * fields, by naming the address's scheme: the field the frame was
+	 * opened from is given `{scheme}{bucket}/{key}` -- a list of
+	 * attachments each file chosen -- and a frame opened from another kind
+	 * of field says `wrong_field` and stays open.
+	 *
+	 *     $browser->set_host_hook( $hook, [ 'scheme' => 's3://', 'wrong_field' => __( 'Open it from a file field.', 'my-plugin' ) ] );
+	 *
+	 * @param string|string[]                            $hook   Admin page hook suffix, or several.
+	 * @param array{scheme?: string, wrong_field?: string} $fields Field kit file fields, by
+	 *                                                             their scheme.
 	 *
 	 * @return void
 	 * @since 1.0.0
 	 */
-	public function set_host_hook( $hook ): void {
+	public function set_host_hook( $hook, array $fields = [] ): void {
+		$this->host_fields = '' !== (string) ( $fields['scheme'] ?? '' )
+			? [
+				'scheme'      => (string) $fields['scheme'],
+				'wrong_field' => (string) ( $fields['wrong_field'] ?? '' ),
+			]
+			: [];
+
 		if ( is_string( $hook ) && '' !== $hook ) {
 			$this->host_hooks = [ $hook ];
 
