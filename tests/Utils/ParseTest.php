@@ -42,4 +42,32 @@ final class ParseTest extends TestCase {
 		$this->assertFalse( Parse::is_file( 'shop/README' ) );
 		$this->assertFalse( Parse::is_file( 'https://example.com/a.zip' ) );
 	}
+
+	/**
+	 * @return array<string, array{0: string, 1: string[], 2: array|false}>
+	 */
+	public static function stored(): array {
+		$file = [ 'bucket' => 'shop', 'object' => 'packs/a.zip' ];
+
+		return [
+			'an address is ours'                  => [ 's3://shop/packs/a.zip', [ 'shop' ], $file ],
+			'an address in any bucket is ours'    => [ 's3://shop/packs/a.zip', [ 'other' ], $file ],
+			'a bare path in our bucket'           => [ 'shop/packs/a.zip', [ 'shop', 'media' ], $file ],
+			'a bare path, no buckets known yet'   => [ 'shop/packs/a.zip', [], $file ],
+			'blank bucket names are not a list'   => [ 'shop/packs/a.zip', [ '', ' ' ], $file ],
+			'Amazon S3 bucket is somebody else'   => [ 'amazon-bucket/a.zip', [ 'shop' ], false ],
+			'a server path'                       => [ '/var/www/files/a.zip', [], false ],
+			'a server path in a bucket\'s name'   => [ '/shop/packs/a.zip', [ 'shop' ], false ],
+			'a Windows path'                      => [ 'C:\\files\\a.zip', [], false ],
+			'a Windows path with slashes'         => [ 'C:/files/a.zip', [], false ],
+			'a network share'                     => [ '\\\\server\\share\\a.zip', [], false ],
+			'a URL'                               => [ 'https://example.com/shop/a.zip', [ 'example.com' ], false ],
+			'a folder'                            => [ 's3://shop/packs/', [ 'shop' ], false ],
+		];
+	}
+
+	#[DataProvider( 'stored' )]
+	public function test_a_stored_download_path( string $path, array $buckets, array|false $expected ): void {
+		$this->assertSame( $expected, Parse::own_file( $path, $buckets ) );
+	}
 }

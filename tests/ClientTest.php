@@ -228,9 +228,27 @@ final class ClientTest extends TestCase {
 		$this->assertSame( [], self::client()->get_bucket_options( false ) );
 	}
 
-	public function test_a_fallback_link_when_none_can_be_made(): void {
-		$this->assertSame( 'nope', self::client()->get_presigned_url_or_fallback( 'shop', '../a.zip', 5, 'nope' ) );
-		$this->assertStringStartsWith( 'https://abc123.r2.cloudflarestorage.com/shop/a.zip?', self::client()->get_presigned_url_or_fallback( 'shop', 'a.zip' ) );
+	public function test_a_fallback_upload_link_when_none_can_be_made(): void {
 		$this->assertSame( '', self::client()->get_presigned_upload_url_or_fallback( 'shop', 'a.php' ) );
+	}
+
+	public function test_a_download_link_that_cannot_be_made_is_an_error(): void {
+		$this->assertInstanceOf( \WP_Error::class, self::client()->get_presigned_url( 'shop', '../a.zip', 5 ) );
+	}
+
+	/**
+	 * A named download link saves the file under its name rather than
+	 * opening it in the browser.
+	 */
+	public function test_a_download_link_can_name_the_file(): void {
+		$plain = self::client()->get_presigned_url( 'shop', 'packs/a.zip', 5 );
+		$named = self::client()->get_presigned_url( 'shop', 'packs/a.zip', 5, 'Drum Kit.zip' );
+
+		$this->assertStringNotContainsString( 'response-content-disposition', $plain );
+		$this->assertStringStartsWith( 'https://abc123.r2.cloudflarestorage.com/shop/packs/a.zip?', $named );
+
+		parse_str( (string) parse_url( $named, PHP_URL_QUERY ), $query );
+
+		$this->assertStringStartsWith( 'attachment; filename="Drum Kit.zip"', $query['response-content-disposition'] );
 	}
 }

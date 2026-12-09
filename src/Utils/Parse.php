@@ -61,6 +61,65 @@ final class Parse {
 	}
 
 	/**
+	 * The file a stored download path names in this store's storage, or
+	 * false when the path is somebody else's.
+	 *
+	 * What a checkout plugin asks before it signs a link for a download:
+	 * {@see path()} reads anything without a scheme as `bucket/key`, which
+	 * makes a path on the server (`/var/www/files/a.zip`) or another storage
+	 * plugin's file (EDD Amazon S3 stores `bucket/key` too) look like one of
+	 * ours, and the customer gets a link to an object that does not exist.
+	 * So an `s3://` address is always ours; a bare `bucket/key` -- what the
+	 * browser inserts into a download field -- only when its bucket is one
+	 * of the store's; and a path that starts at the root of a disk is never.
+	 *
+	 * @param string   $path    The stored path.
+	 * @param string[] $buckets The store's buckets. Empty when it knows of
+	 *                          none yet, which accepts any bucket rather than
+	 *                          break a store's downloads before it has one.
+	 *
+	 * @return array{bucket: string, object: string}|false
+	 * @since 1.0.0
+	 */
+	public static function own_file( string $path, array $buckets = [] ): array|false {
+		$path = trim( $path );
+
+		if ( ! self::is_file( $path ) ) {
+			return false;
+		}
+
+		$parsed = self::path( $path );
+
+		if ( Address::is( $path ) ) {
+			return $parsed;
+		}
+
+		if ( self::is_disk_path( $path ) ) {
+			return false;
+		}
+
+		$buckets = array_filter( array_map( 'strval', $buckets ), static fn ( string $bucket ): bool => '' !== trim( $bucket ) );
+
+		if ( [] !== $buckets && ! in_array( $parsed['bucket'], array_map( 'trim', $buckets ), true ) ) {
+			return false;
+		}
+
+		return $parsed;
+	}
+
+	/**
+	 * Whether a path starts at the root of a disk: `/…`, `\\server…`, `C:\…` or `C:/…`.
+	 *
+	 * @param string $path The path.
+	 *
+	 * @return bool
+	 * @since 1.0.0
+	 */
+	public static function is_disk_path( string $path ): bool {
+		return 1 === preg_match( '#^(?:[/\\\\]|[A-Za-z]:[/\\\\])#', $path );
+	}
+
+	/**
 	 * Whether a typed path names a file in storage, not a folder.
 	 *
 	 * A path that parses and whose last segment has an extension.

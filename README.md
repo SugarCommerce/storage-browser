@@ -108,9 +108,15 @@ $client->get_objects( 'my-bucket', 1000, 'packs/' ); // S3Object rows, folder pr
 $client->object_exists( 'my-bucket', $key );      // [ 'exists', 'size', 'mime_type' ]
 $client->rename_object( 'my-bucket', $from, $to );
 $client->delete_folder( 'my-bucket', 'packs/old' ); // every page of it, DeleteObjects or one key at a time
-$client->get_presigned_url( 'my-bucket', $key, 60 ); // minutes
+$client->get_presigned_url( 'my-bucket', $key, 60, 'a.zip' ); // minutes; saved as a.zip, not opened inline
 $client->get_bucket_options();                    // [ name => name ] for a select
 ```
+
+Before signing a download a checkout plugin asks whether the stored path is
+its own: `Parse::own_file( $path, $buckets )` accepts an `s3://` address, or
+a bare `bucket/key` (what the browser inserts) only in one of the store's
+buckets, and never a path on the server's disk -- so another plugin's files
+keep working.
 
 ### Pages that are not post editors
 
