@@ -2,7 +2,7 @@
  * A bucket's details, and the CORS rule uploads from this site need.
  */
 
-/* eslint-disable no-alert -- confirm() and prompt() are how the browser has always asked. */
+import { ask } from '../../../../fields/assets/js/dialog/ask.js';
 
 import { request } from './api';
 import { globalConfig, t } from './config';
@@ -210,13 +210,20 @@ ${ cors.rule }</textarea>
  *
  * @param {string} bucket The bucket.
  */
-function setupCors( bucket ) {
+async function setupCors( bucket ) {
 	const s = ( key ) => t( 'buckets', key );
-	const question = s( 'corsSetupConfirm' )
-		.replace( '{bucket}', bucket )
-		.replace( '{origin}', window.location.origin );
 
-	if ( ! window.confirm( question ) ) {
+	if (
+		! ( await ask( {
+			title: s( 'corsSetupTitle' ).replace( '{bucket}', bucket ),
+			text: s( 'corsSetupText' ).replace(
+				'{origin}',
+				window.location.origin
+			),
+			accept: s( 'corsSetupAccept' ),
+			cancel: t( 'ui', 'cancel' ),
+		} ) )
+	) {
 		return;
 	}
 
@@ -247,11 +254,17 @@ function setupCors( bucket ) {
  *
  * @param {string} bucket The bucket.
  */
-function revokeCors( bucket ) {
+async function revokeCors( bucket ) {
 	const s = ( key ) => t( 'buckets', key );
 
 	if (
-		! window.confirm( s( 'revokeConfirm' ).replace( '{bucket}', bucket ) )
+		! ( await ask( {
+			title: s( 'revokeTitle' ).replace( '{bucket}', bucket ),
+			text: s( 'revokeText' ),
+			accept: s( 'revokeAccept' ),
+			cancel: t( 'ui', 'cancel' ),
+			danger: true,
+		} ) )
 	) {
 		return;
 	}

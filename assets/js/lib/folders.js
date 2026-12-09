@@ -2,7 +2,7 @@
  * Folders: open, create and delete.
  */
 
-/* eslint-disable no-alert -- confirm() and prompt() are how the browser has always asked. */
+import { ask } from '../../../../fields/assets/js/dialog/ask.js';
 
 import { request } from './api';
 import { t } from './config';
@@ -151,13 +151,21 @@ function createFolder( bucket, prefix ) {
  *
  * @param {Element} link The Delete link.
  */
-function deleteFolder( link ) {
+async function deleteFolder( link ) {
 	const name = link.dataset.folderName || '';
-	const message = t( 'folders', 'confirmDeleteFolder' )
-		.replace( '{foldername}', name )
-		.replace( /\\n/g, '\n' );
 
-	if ( ! window.confirm( message ) ) {
+	if (
+		! ( await ask( {
+			title: t( 'folders', 'deleteFolderTitle' ).replace(
+				'{foldername}',
+				name
+			),
+			text: t( 'folders', 'deleteFolderText' ),
+			accept: t( 'folders', 'deleteFolderAccept' ),
+			cancel: t( 'ui', 'cancel' ),
+			danger: true,
+		} ) )
+	) {
 		return;
 	}
 

@@ -3,7 +3,7 @@
  * their cancel buttons.
  */
 
-/* eslint-disable no-alert -- confirm() and prompt() are how the browser has always asked. */
+import { ask } from '../../../../fields/assets/js/dialog/ask.js';
 
 import { request } from './api';
 import { browserConfig, globalConfig, t } from './config';
@@ -256,7 +256,7 @@ export function initUploads() {
 		}
 	} );
 
-	one( '.s3-upload-list' )?.addEventListener( 'click', ( event ) => {
+	one( '.s3-upload-list' )?.addEventListener( 'click', async ( event ) => {
 		const button = event.target.closest( '.s3-cancel-upload' );
 
 		if ( ! button ) {
@@ -269,15 +269,22 @@ export function initUploads() {
 		const row = document.getElementById( id );
 		const name = row?.querySelector( '.s3-filename' )?.textContent || '';
 
-		if (
-			active.has( id ) &&
-			window.confirm(
-				t( 'upload', 'cancelUploadConfirm' ).replace(
-					'{filename}',
-					name
-				)
-			)
-		) {
+		if ( ! active.has( id ) ) {
+			return;
+		}
+
+		const stop = await ask( {
+			title: t( 'upload', 'cancelUploadTitle' ).replace(
+				'{filename}',
+				name
+			),
+			accept: t( 'upload', 'cancelUploadAccept' ),
+			cancel: t( 'upload', 'keepUploading' ),
+			danger: true,
+		} );
+
+		// It may have finished while the question was open.
+		if ( stop && active.has( id ) ) {
 			active.get( id ).abort();
 		}
 	} );

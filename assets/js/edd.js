@@ -5,7 +5,7 @@
  * file row opened the browser, and carry out an insert the browser asks for.
  */
 
-/* eslint-disable no-alert -- confirm() and prompt() are how the browser has always asked. */
+/* eslint-disable no-alert -- one line of news on EDD's screen, which has no notices of its own to put it in. */
 
 import domReady from '@wordpress/dom-ready';
 

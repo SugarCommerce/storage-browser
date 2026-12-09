@@ -386,6 +386,12 @@ them `html`, a template tag that escapes every value put into it. Strings a
 plugin may change through `browser_translations` come from PHP; the rest are
 `__()` in the `sugarcommerce` text domain, with `wp_set_script_translations()`.
 
+The browser asks before a delete, a change to a bucket's upload rules or a
+cancelled upload in the page, with sugarcommerce/fields' dialog, and copies a
+link with its clipboard module. Both are taken from the sibling clone
+(`../fields`, a dev requirement) at build time, the dialog's look into
+`build/browser.css`; nothing of fields is needed where the package runs.
+
 ```bash
 npm ci
 npm run build      # assets/build, committed

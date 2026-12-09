@@ -3,7 +3,8 @@
  * rename and move.
  */
 
-/* eslint-disable no-alert -- confirm() and prompt() are how the browser has always asked. */
+import { ask } from '../../../../fields/assets/js/dialog/ask.js';
+import { copyText } from '../../../../fields/assets/js/clipboard.js';
 
 import { request } from './api';
 import { globalConfig, t } from './config';
@@ -80,17 +81,59 @@ function download( link ) {
 }
 
 /**
- * The bulleted list of what uses a file, for a confirm() box.
+ * What deleting a file breaks, for its question: how many products sell
+ * it, and which.
  *
  * @param {Array<Object>} references { label } each.
- * @param {string}        one        The heading for one.
- * @param {string}        many       The heading for several, with %d.
+ * @param {string}        one        The sentence for one.
+ * @param {string}        many       The sentence for several, with %d.
+ * @param {string}        which      The sentence naming them, with {products}.
  * @return {string} Text.
  */
-const referenceText = ( references, one, many ) =>
-	`${ ( references.length === 1 ? one : many ).replace( '%d', String( references.length ) ) }\n\n${ references
-		.map( ( reference ) => `• ${ reference.label }` )
-		.join( '\n' ) }\n\n`;
+export const referenceText = ( references, one, many, which ) =>
+	[
+		( references.length === 1 ? one : many ).replace(
+			'%d',
+			String( references.length )
+		),
+		which.replace(
+			'{products}',
+			references.map( ( reference ) => reference.label ).join( ', ' )
+		),
+	].join( ' ' );
+
+/**
+ * The question before a file is deleted.
+ *
+ * @param {Object}        file       { filename }.
+ * @param {Array<Object>} references What sells it ({ label } each).
+ * @return {Object} What to ask (the dialog's ask()).
+ */
+export function deleteQuestion( file, references ) {
+	const text = [ t( 'files', 'deleteText' ) ];
+
+	if ( references.length ) {
+		text.unshift(
+			referenceText(
+				references,
+				t( 'files', 'deleteBreaksOne' ),
+				t( 'files', 'deleteBreaksMany' ),
+				t( 'files', 'deleteSoldIn' )
+			)
+		);
+	}
+
+	return {
+		title: t( 'files', 'deleteTitle' ).replace(
+			'{filename}',
+			file.filename
+		),
+		text: text.join( ' ' ),
+		accept: t( 'files', 'deleteAccept' ),
+		cancel: t( 'ui', 'cancel' ),
+		danger: true,
+	};
+}
 
 /**
  * Delete a file, after saying what depends on it.
@@ -110,21 +153,9 @@ function remove( link ) {
 			( answer ) => answer.references || [],
 			() => []
 		)
-		.then( ( references ) => {
-			let message = t( 'files', 'confirmDelete' )
-				.replace( '{filename}', file.filename )
-				.replace( /\\n/g, '\n' );
-
-			if ( references.length ) {
-				message =
-					referenceText(
-						references,
-						t( 'files', 'deleteBreaksOne' ),
-						t( 'files', 'deleteBreaksMany' )
-					) + message;
-			}
-
-			if ( ! window.confirm( message ) ) {
+		.then( ( references ) => ask( deleteQuestion( file, references ) ) )
+		.then( ( yes ) => {
+			if ( ! yes ) {
 				return;
 			}
 
@@ -215,47 +246,22 @@ function details( link ) {
 }
 
 /**
- * Put text on the clipboard, and say whether it went.
+ * Put the link on the clipboard (sugarcommerce/fields' copyText()), and
+ * say whether it went.
  *
  * Runs after a request, and a browser only allows a clipboard write while
  * the click that started it still counts. A refusal is expected rather than
  * exceptional: the URL is already selected, and the notice says to copy it.
  *
  * @param {string} text The URL.
+ * @return {Promise<void>} Settles once said.
  */
-function toClipboard( text ) {
-	const copied = () => notify( t( 'copyLink', 'linkCopied' ), 'success' );
-	const fallback = () => {
-		const area = document.createElement( 'textarea' );
-
-		area.value = text;
-		area.style.position = 'fixed';
-		area.style.top = '-999px';
-		document.body.append( area );
-		area.select();
-
-		let ok = false;
-
-		try {
-			ok = document.execCommand( 'copy' );
-		} catch {
-			ok = false;
-		}
-
-		area.remove();
-
-		if ( ok ) {
-			copied();
-		} else {
-			notify( t( 'copyLink', 'copyFailed' ), 'info' );
-		}
-	};
-
-	if ( window.navigator.clipboard?.writeText ) {
-		window.navigator.clipboard.writeText( text ).then( copied, fallback );
-	} else {
-		fallback();
-	}
+export function toClipboard( text ) {
+	return copyText( text ).then( ( copied ) =>
+		copied
+			? notify( t( 'copyLink', 'linkCopied' ), 'success' )
+			: notify( t( 'copyLink', 'copyFailed' ), 'info' )
+	);
 }
 
 /**

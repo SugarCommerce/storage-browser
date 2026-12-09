@@ -4,6 +4,10 @@
 
 import domReady from '@wordpress/dom-ready';
 
+// The look of its questions (sugarcommerce/fields' dialog), into
+// build/browser.css.
+import '../../../fields/assets/css/dialog.css';
+
 import { initBuckets } from './lib/buckets';
 import { entryFor, handle } from './lib/config';
 import { shouldStart } from './lib/start';

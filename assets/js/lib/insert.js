@@ -11,7 +11,8 @@
  * library's own editor, which has no listener, is written into directly.
  */
 
-/* eslint-disable no-alert -- confirm() and prompt() are how the browser has always asked. */
+import { askFor } from '../../../../fields/assets/js/dialog/ask.js';
+import { copyText } from '../../../../fields/assets/js/clipboard.js';
 
 import { globalConfig, t } from './config';
 
@@ -170,7 +171,25 @@ export function describeHost( host ) {
 }
 
 /**
- * Give up, but not silently: the key, to copy by hand.
+ * Give up, but not silently: the path, shown in a box to copy, and copied
+ * by its button.
+ *
+ * @param {string} path The bucket and key.
+ * @return {Promise<boolean>} Whether it was copied.
+ */
+export function offerPath( path ) {
+	return askFor( {
+		title: t( 'files', 'insertUnavailableTitle' ),
+		text: t( 'files', 'insertUnavailable' ),
+		label: t( 'files', 'insertPathLabel' ),
+		value: path,
+		accept: t( 'files', 'copyPath' ),
+		cancel: t( 'ui', 'close' ),
+	} ).then( ( typed ) => ( null === typed ? false : copyText( typed ) ) );
+}
+
+/**
+ * Give up on a chosen file: say why in the console, and offer its path.
  *
  * @param {Object}      file A chosen file.
  * @param {Window|null} host hostWindow().
@@ -179,10 +198,7 @@ function unavailable( file, host ) {
 	window.console.warn(
 		`S3 Browser: no insert target. ${ describeHost( host ) }`
 	);
-	window.prompt(
-		t( 'files', 'insertUnavailable' ),
-		`${ file.bucket }/${ file.key }`
-	);
+	offerPath( `${ file.bucket }/${ file.key }` );
 }
 
 /**
@@ -219,7 +235,7 @@ export function insertFiles( files ) {
 			host.wp.media.frame?.close();
 		} catch ( error ) {
 			window.console.error( 'Editor insertion error:', error );
-			window.prompt( t( 'files', 'insertUnavailable' ), url );
+			offerPath( url );
 		}
 
 		return true;

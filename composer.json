@@ -20,6 +20,27 @@
   "repositories": [
     {
       "type": "path",
+      "url": "../dates",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../fields",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../geo",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
       "url": "../network",
       "options": {
         "symlink": false
@@ -41,6 +62,13 @@
     },
     {
       "type": "path",
+      "url": "../security",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
       "url": "../storage",
       "options": {
         "symlink": false
@@ -49,6 +77,13 @@
     {
       "type": "path",
       "url": "../support",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../text",
       "options": {
         "symlink": false
       }
@@ -88,6 +123,7 @@
     "phpcompatibility/phpcompatibility-wp": "^2.1",
     "phpunit/phpunit": "^12.0",
     "squizlabs/php_codesniffer": "^3.13.5",
+    "sugarcommerce/fields": "dev-main",
     "wp-coding-standards/wpcs": "^3.4"
   },
   "autoload-dev": {

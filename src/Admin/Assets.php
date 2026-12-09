@@ -402,6 +402,10 @@ class Assets {
 		AssetFiles::enqueue_style( Runtime::handle( 'browser' ), __FILE__, 'css/browser.css' );
 		AssetFiles::enqueue_style( Runtime::handle( 'upload' ), __FILE__, 'css/upload.css' );
 
+		// The look of its questions, built in from sugarcommerce/fields'
+		// dialog (assets/build/browser.css).
+		AssetFiles::enqueue_style( Runtime::handle( 'dialog' ), __FILE__, 'build/browser.css' );
+
 		$this->browser_loaded = $this->enqueue_script( self::browser_handle(), 'browser' );
 
 		$this->configure_browser();

@@ -71,7 +71,7 @@ final class TranslationsTest extends TestCase {
 		$keys = self::keys_used_by_javascript();
 
 		$this->assertGreaterThan( 60, count( $keys ) );
-		$this->assertArrayHasKey( 'upload.cancelUploadConfirm', $keys );
+		$this->assertArrayHasKey( 'upload.cancelUploadTitle', $keys );
 		$this->assertArrayHasKey( 'buckets.corsWhereR2', $keys );
 	}
 
