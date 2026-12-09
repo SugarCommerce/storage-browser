@@ -4,7 +4,7 @@
  */
 
 import { ask } from '../../../../fields/assets/js/dialog/ask.js';
-import { copyText } from '../../../../fields/assets/js/clipboard.js';
+import { copyText } from '../../../../fields/assets/js/copy.js';
 
 import { request } from './api';
 import { globalConfig, t } from './config';
