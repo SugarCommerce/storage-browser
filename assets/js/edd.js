@@ -5,8 +5,6 @@
  * file row opened the browser, and carry out an insert the browser asks for.
  */
 
-/* eslint-disable no-alert -- one line of news on EDD's screen, which has no notices of its own to put it in. */
-
 import domReady from '@wordpress/dom-ready';
 
 import {
@@ -43,16 +41,44 @@ function trackButton( button ) {
 }
 
 /**
- * Say how many were skipped as already listed.
+ * Say how many were skipped as already listed, in a notice just above
+ * EDD's file table: where the files went, without a box that stops the
+ * page. One at a time, the newest in place of the last.
  *
  * @param {number} skipped How many.
+ * @return {Element|null} The notice, or null with no file table to put it by.
  */
-function sayAlreadyAdded( skipped ) {
+export function sayAlreadyAdded( skipped ) {
 	const i18n = globalConfig().i18n || {};
+	const first = document.querySelector( ROW );
+	const table = first
+		? first.closest( 'table' ) || first.parentElement
+		: null;
 
-	window.alert(
-		( i18n.alreadyAdded || '%d skipped' ).replace( '%d', String( skipped ) )
+	if ( ! table ) {
+		return null;
+	}
+
+	const old = document.querySelector( '.sugarcommerce-storage-skipped' );
+	const notice = document.createElement( 'div' );
+	const words = document.createElement( 'p' );
+
+	notice.className =
+		'notice notice-info inline sugarcommerce-storage-skipped';
+	notice.setAttribute( 'role', 'status' );
+	words.textContent = ( i18n.alreadyAdded || '%d skipped' ).replace(
+		'%d',
+		String( skipped )
 	);
+	notice.append( words );
+
+	if ( old ) {
+		old.replaceWith( notice );
+	} else {
+		table.before( notice );
+	}
+
+	return notice;
 }
 
 /**
