@@ -17,7 +17,12 @@ import domReady from '@wordpress/dom-ready';
 
 import { hostConfig } from './lib/config';
 import { fieldKitHost } from './lib/field-host';
-import { addBrowserTab, closeFrame, listenForInserts } from './lib/host-page';
+import {
+	addBrowserTab,
+	closeFrame,
+	listenForInserts,
+	tellFrame,
+} from './lib/host-page';
 
 let lastFrame = null;
 
@@ -28,7 +33,7 @@ domReady( () => {
 		window.S3BrowserHost = fieldKitHost( fields );
 	}
 
-	listenForInserts( ( files ) => {
+	listenForInserts( ( files, event ) => {
 		const host = window.S3BrowserHost;
 
 		// Asked for on the way in rather than at load: a page may define
@@ -44,7 +49,12 @@ domReady( () => {
 			host.insert( files );
 		} catch ( e ) {
 			// The page's own handler failed. Leave the frame open so the
-			// files are still there to try again with.
+			// files are still there to try again with, and say why there
+			// when the handler gave a reason.
+			if ( e && e.notice ) {
+				tellFrame( event, e.notice );
+			}
+
 			window.console.error(
 				'S3 Browser: the page could not insert the files.',
 				e

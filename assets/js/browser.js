@@ -13,6 +13,7 @@ import { entryFor, handle } from './lib/config';
 import { shouldStart } from './lib/start';
 import { initFiles } from './lib/files';
 import { initFolders } from './lib/folders';
+import { listenForNotices } from './lib/insert';
 import { initList, navigateTo } from './lib/list';
 import { initUploads } from './lib/upload-panel';
 
@@ -31,4 +32,5 @@ domReady( () => {
 	initFolders();
 	initBuckets( ( bucket ) => navigateTo( { bucket, prefix: '' } ) );
 	initUploads();
+	listenForNotices();
 } );

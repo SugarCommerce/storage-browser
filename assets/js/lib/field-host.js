@@ -9,7 +9,9 @@
  * is given `{scheme}{bucket}/{key}`; "Add file" under a list of
  * attachments takes each file chosen, one after another, and makes a tile
  * of each; a frame opened from any other field -- an image's, which holds
- * an attachment -- says so and stays open with the selection in it.
+ * an attachment -- refuses, and the browser says why in a notice inside
+ * its own frame (host.js hands the refusal's `notice` back), staying open
+ * with the selection in it.
  */
 
 /**
@@ -31,14 +33,27 @@ function fill( wrap, file, scheme ) {
 }
 
 /**
+ * A refusal the browser's frame is to say: an error with a `notice`.
+ *
+ * @param {string} notice What to say, in the frame.
+ * @return {Error} The error to throw.
+ */
+export function refusal( notice ) {
+	const error = new Error( 'S3 Browser: not opened from a file field.' );
+
+	error.notice = String( notice || '' );
+
+	return error;
+}
+
+/**
  * A host that fills field kit file fields.
  *
- * @param {Object}   config  `{ scheme, wrong_field }`.
- * @param {Document} [doc]   The page.
- * @param {Function} [alert] How the wrong field is said.
+ * @param {Object}   config `{ scheme, wrong_field }`.
+ * @param {Document} [doc]  The page.
  * @return {{insert: Function}} The host: window.S3BrowserHost.
  */
-export function fieldKitHost( config, doc = document, alert = window.alert ) {
+export function fieldKitHost( config, doc = document ) {
 	let active = null;
 
 	doc.addEventListener(
@@ -70,12 +85,9 @@ export function fieldKitHost( config, doc = document, alert = window.alert ) {
 				! active.classList.contains( 'field-kit__media--file_url' ) ||
 				! doc.contains( active )
 			) {
-				// A plain alert: this runs inside the media frame, above the
-				// page, where none of its own notices would be seen.
-				alert( config.wrong_field || '' );
-
-				// Thrown, so the frame stays open with the selection in it.
-				throw new Error( 'S3 Browser: not opened from a file field.' );
+				// Thrown, so the frame stays open with the selection in it,
+				// and says why there: the page's own notices are under it.
+				throw refusal( config.wrong_field );
 			}
 
 			if (

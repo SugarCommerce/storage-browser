@@ -50,7 +50,10 @@ test( 'an insert with the page token is carried out; any other is ignored', () =
 	} );
 
 	expect( insert ).toHaveBeenCalledTimes( 1 );
-	expect( insert ).toHaveBeenCalledWith( [ { key: 'a' } ] );
+	expect( insert ).toHaveBeenCalledWith(
+		[ { key: 'a' } ],
+		expect.objectContaining( { type: 'message' } )
+	);
 } );
 
 test( 'a page with no token hears nobody', () => {

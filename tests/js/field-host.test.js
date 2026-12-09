@@ -1,13 +1,22 @@
 /**
  * The host for field kit file fields: a file goes into the field whose
  * Choose button opened the frame, as its address; a list of attachments
- * takes every file chosen; a frame opened from another kind of field says
- * so and stays open.
+ * takes every file chosen; a frame opened from another kind of field
+ * refuses with a notice for the frame, which stays open; the refusal goes
+ * back to the frame that asked, and the frame shows it -- only from its
+ * parent, with its own token.
  */
 
-import { expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 
+import { entryFor, REGISTRY } from '../../assets/js/lib/config';
 import { fieldKitHost } from '../../assets/js/lib/field-host';
+import { tellFrame } from '../../assets/js/lib/host-page';
+import { listenForNotices } from '../../assets/js/lib/insert';
+
+afterEach( () => {
+	delete window[ REGISTRY ];
+} );
 
 /**
  * A page of three fields: an address, a list of attachments and an image.
@@ -88,19 +97,24 @@ test( 'a list of attachments takes each file chosen, in order', () => {
 
 test( 'opened from another kind of field, or from none, it says so and keeps the frame', () => {
 	const doc = page();
-	const alert = vi.fn();
 	const host = fieldKitHost(
 		{ scheme: 's3://', wrong_field: 'Open it from “Add file”.' },
-		doc,
-		alert
+		doc
 	);
 
 	expect( () => host.insert( FILES ) ).toThrow();
 
 	choose( doc, 'image' );
 
-	expect( () => host.insert( FILES ) ).toThrow();
-	expect( alert ).toHaveBeenCalledWith( 'Open it from “Add file”.' );
+	let refused = null;
+
+	try {
+		host.insert( FILES );
+	} catch ( error ) {
+		refused = error;
+	}
+
+	expect( refused.notice ).toBe( 'Open it from “Add file”.' );
 	expect( doc.querySelector( '#image input' ).value ).toBe( '' );
 
 	// Nothing chosen: nothing done.
@@ -108,4 +122,56 @@ test( 'opened from another kind of field, or from none, it says so and keeps the
 	host.insert( [] );
 
 	expect( doc.querySelector( '#one input' ).value ).toBe( '' );
+} );
+
+test( 'the refusal goes back to the frame that asked, which shows it', () => {
+	entryFor().global = { insertToken: 'secret' };
+
+	const posted = [];
+	const frame = {
+		postMessage: ( data, origin ) => posted.push( [ data, origin ] ),
+	};
+
+	expect(
+		tellFrame(
+			{ source: frame, origin: 'null' },
+			'Open it from “Add file”.'
+		)
+	).toBe( true );
+	expect( posted ).toEqual( [
+		[
+			{
+				type: 's3-browser:notice',
+				token: 'secret',
+				message: 'Open it from “Add file”.',
+			},
+			'*',
+		],
+	] );
+	expect( tellFrame( { source: frame, origin: 'https://a.test' }, '' ) ).toBe(
+		false
+	);
+
+	// The frame: only its parent, with its own token, is shown.
+	const said = vi.fn();
+	const listeners = {};
+	const parent = {};
+	const self = {
+		parent,
+		addEventListener: ( type, listener ) =>
+			( listeners[ type ] = listener ),
+		removeEventListener: () => {},
+	};
+
+	listenForNotices( said, self );
+
+	listeners.message( { source: {}, data: posted[ 0 ][ 0 ] } );
+	listeners.message( {
+		source: parent,
+		data: { ...posted[ 0 ][ 0 ], token: 'other' },
+	} );
+	expect( said ).not.toHaveBeenCalled();
+
+	listeners.message( { source: parent, data: posted[ 0 ][ 0 ] } );
+	expect( said ).toHaveBeenCalledWith( 'Open it from “Add file”.', 'error' );
 } );

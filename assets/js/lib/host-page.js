@@ -12,7 +12,7 @@ import { globalConfig } from './config';
  * as "null". The token comes from this page's own configuration, so a
  * frame that did not receive it is not ours.
  *
- * @param {Function} insert Called with the files; throw to keep the frame open.
+ * @param {Function} insert Called with the files and the message event; throw to keep the frame open.
  * @param {Window}   self   This window.
  * @return {Function} Stops listening.
  */
@@ -29,12 +29,43 @@ export function listenForInserts( insert, self = window ) {
 			return;
 		}
 
-		insert( Array.isArray( data.files ) ? data.files : [] );
+		insert( Array.isArray( data.files ) ? data.files : [], event );
 	};
 
 	self.addEventListener( 'message', listener );
 
 	return () => self.removeEventListener( 'message', listener );
+}
+
+/**
+ * Say something inside the browser's frame that asked for an insert: the
+ * page's own notices are under the frame, out of sight. The frame shows
+ * it if the token is its own (lib/insert.js, listenForNotices()).
+ *
+ * @param {MessageEvent} event   The insert request.
+ * @param {string}       message What to say.
+ * @return {boolean} Whether it was sent.
+ */
+export function tellFrame( event, message ) {
+	const token = globalConfig().insertToken;
+
+	if ( ! message || ! token || ! event || ! event.source ) {
+		return false;
+	}
+
+	try {
+		// A frame with an opaque origin posts as "null" and can only be
+		// answered at "*"; what is sent is a sentence and the token it
+		// already holds.
+		event.source.postMessage(
+			{ type: 's3-browser:notice', token, message },
+			event.origin && 'null' !== event.origin ? event.origin : '*'
+		);
+	} catch {
+		return false;
+	}
+
+	return true;
 }
 
 /**

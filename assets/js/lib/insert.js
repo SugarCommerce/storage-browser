@@ -15,6 +15,7 @@ import { askFor } from '../../../../fields/assets/js/dialog/ask.js';
 import { copyText } from '../../../../fields/assets/js/clipboard.js';
 
 import { globalConfig, t } from './config';
+import { notify } from './dom';
 
 /**
  * The first ancestor window that can actually be read, or null.
@@ -250,4 +251,37 @@ export function insertFiles( files ) {
 	unavailable( files[ 0 ], host );
 
 	return false;
+}
+
+/**
+ * Show what the page that opened the browser says back -- why it would not
+ * take the files -- as a notice in this frame, where it is seen; the page's
+ * own notices are under the frame. Only from the parent, with this
+ * browser's token (lib/host-page.js, tellFrame()).
+ *
+ * @param {Function} say  How to say it: notify().
+ * @param {Window}   self This window.
+ * @return {Function} Stops listening.
+ */
+export function listenForNotices( say = notify, self = window ) {
+	const listener = ( event ) => {
+		const data = event.data;
+		const token = globalConfig().insertToken;
+
+		if (
+			! data ||
+			data.type !== 's3-browser:notice' ||
+			! token ||
+			data.token !== token ||
+			event.source !== self.parent
+		) {
+			return;
+		}
+
+		say( String( data.message || '' ), 'error' );
+	};
+
+	self.addEventListener( 'message', listener );
+
+	return () => self.removeEventListener( 'message', listener );
 }

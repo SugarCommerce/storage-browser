@@ -337,7 +337,8 @@ class Browser {
 	 * fields, by naming the address's scheme: the field the frame was
 	 * opened from is given `{scheme}{bucket}/{key}` -- a list of
 	 * attachments each file chosen -- and a frame opened from another kind
-	 * of field says `wrong_field` and stays open.
+	 * of field says `wrong_field` in a notice inside the browser's frame and
+	 * stays open.
 	 *
 	 *     $browser->set_host_hook( $hook, [ 'scheme' => 's3://', 'wrong_field' => __( 'Open it from a file field.', 'my-plugin' ) ] );
 	 *
