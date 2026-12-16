@@ -167,7 +167,7 @@ class Translations {
 
 				// CORS revocation
 				'revokeTitle'            => __( 'Stop uploads to "{bucket}"?', 'sugarcommerce' ),
-				'revokeText'             => __( 'This removes the bucket\'s upload rules. Uploads from this site stop working until they are set up again.', 'sugarcommerce' ),
+				'revokeText'             => __( 'This removes all of the bucket\'s upload rules, including any another site uses. Uploads from this site stop working until they are set up again.', 'sugarcommerce' ),
 				'revokeAccept'           => __( 'Remove rules', 'sugarcommerce' ),
 				'revokingCors'           => __( 'Revoking CORS rules...', 'sugarcommerce' ),
 				'revokeSuccess'          => __( 'CORS rules successfully revoked for bucket "{bucket}"', 'sugarcommerce' ),
