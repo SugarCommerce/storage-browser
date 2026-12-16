@@ -84,6 +84,28 @@ trait CorsCalls {
 	}
 
 	/**
+	 * Let browsers on some origins upload to a bucket, keeping every rule it
+	 * already has: another site's uploads may depend on one.
+	 *
+	 * @param string   $bucket  Bucket name.
+	 * @param string[] $origins Origins uploads come from.
+	 *
+	 * @return true|WP_Error Nothing is written when the rules cannot be read.
+	 * @since 1.0.0
+	 */
+	public function allow_browser_uploads( string $bucket, array $origins ): true|WP_Error {
+		$set = $this->attempt( fn() => $this->bucket( $bucket )->allow_browser_uploads( $origins ) );
+
+		$this->cache->flush_bucket( $bucket );
+
+		if ( is_wp_error( $set ) ) {
+			return $set;
+		}
+
+		return $set['ok'] ? true : $this->refused( $set );
+	}
+
+	/**
 	 * Remove a bucket's CORS policy.
 	 *
 	 * @param string $bucket Bucket name.

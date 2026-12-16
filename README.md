@@ -164,9 +164,10 @@ $browser->set_host_hook( $hook, [
 
 Uploading from the browser is a cross-origin request, so the bucket has to allow
 it. The bucket's Details panel says whether it does for this site's origin and
-offers to set the rule. Setting it needs an admin token: a key with Object Read
-& Write cannot call `PutBucketCors`, and the error it gets back says
-`AccessDenied`, which reads like a bucket problem rather than a key problem.
+offers to add the rule, keeping any the bucket has. Adding it needs an admin
+token: a key with Object Read & Write cannot call `PutBucketCors`, and the error
+it gets back says `AccessDenied`, which reads like a bucket problem rather than
+a key problem.
 For checksummed parts the rule has to allow the `Content-MD5` request header
 as well; the rule the browser sets does.
 

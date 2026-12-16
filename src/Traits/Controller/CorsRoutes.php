@@ -42,7 +42,7 @@ trait CorsRoutes {
 
 		$this->client->cache()->flush_bucket( $bucket );
 
-		$result = $this->client->set_cors_scenario( $bucket, 'upload_only', [ $origin ] );
+		$result = $this->client->allow_browser_uploads( $bucket, [ $origin ] );
 
 		if ( is_wp_error( $result ) ) {
 			// AccessDenied on PutBucketCors is not a transient failure and no

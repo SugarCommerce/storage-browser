@@ -679,11 +679,55 @@ final class EndToEndTest extends TestCase {
 		$this->assertSame( 200, $answer['status'] );
 		$this->assertSame( 'https://example.test', $answer['data']['origin'] );
 		$this->assertTrue( $answer['data']['verification_passed'] );
-		$this->assertSame( array( 'PUT /test-bucket?cors=', 'GET /test-bucket?cors=' ), self::wire() );
+		$this->assertSame( array( 'GET /test-bucket?cors=', 'PUT /test-bucket?cors=', 'GET /test-bucket?cors=' ), self::wire() );
 
-		$sent = (string) FakeHttp::requests()[0]['args']['body'];
+		$sent = (string) FakeHttp::requests()[1]['args']['body'];
 		$this->assertStringContainsString( '<AllowedOrigin>https://example.test</AllowedOrigin>', $sent );
 		$this->assertStringContainsString( '<AllowedMethod>PUT</AllowedMethod>', $sent );
+	}
+
+	/**
+	 * Two sites can keep their files in one bucket. Setting uploads up for
+	 * the second must not stop them on the first.
+	 */
+	public function test_setting_cors_keeps_the_rules_another_site_needs(): void {
+		$this->on( 'PUT', '#/test-bucket\?cors#', 200 );
+		$this->on( 'GET', '#/test-bucket\?cors#', 200, self::fixture( 'cors-configuration.xml' ) );
+
+		$this->controller()->rest_setup_cors(
+			self::request(
+				array(
+					'bucket' => 'test-bucket',
+					'origin' => 'https://staging.test',
+				)
+			)
+		);
+
+		$sent = implode( '', array_map( static fn( array $request ): string => (string) ( $request['args']['body'] ?? '' ), FakeHttp::requests() ) );
+
+		$this->assertStringContainsString( '<AllowedOrigin>https://staging.test</AllowedOrigin>', $sent );
+		$this->assertStringContainsString( '<AllowedOrigin>https://example.test</AllowedOrigin>', $sent );
+	}
+
+	/**
+	 * Rules that cannot be read are not written over.
+	 */
+	public function test_cors_that_cannot_be_read_is_left_alone(): void {
+		$this->on( 'GET', '#/test-bucket\?cors#', 403, self::fixture( 'error-access-denied-r2.xml' ) );
+
+		$answer = self::answer(
+			$this->controller()->rest_setup_cors(
+				self::request(
+					array(
+						'bucket' => 'test-bucket',
+						'origin' => 'https://shop.test',
+					)
+				)
+			)
+		);
+
+		$this->assertSame( 'rest_cors_permission_denied', $answer['code'] );
+		$this->assertSame( array( 'GET /test-bucket?cors=' ), self::wire() );
 	}
 
 	public function test_a_token_that_cannot_change_cors_is_told_so(): void {
