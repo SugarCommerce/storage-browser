@@ -178,9 +178,10 @@ trait Permissions {
 	 * Sanitize an object key or prefix
 	 *
 	 * Object keys legitimately contain spaces, quotes, brackets and unicode, so
-	 * they get slash-stripping and control-character removal rather than
-	 * sanitize_text_field(), which would mangle them. Traversal is rejected
-	 * downstream by S3\Signing\Endpoint::request_key().
+	 * they get control-character removal rather than sanitize_text_field(),
+	 * which would mangle them. Not unslashed: the REST server has done that,
+	 * and a key written by Windows, `packs\kit.zip`, would name another file.
+	 * Traversal is rejected downstream by S3\Signing\Endpoint::request_key().
 	 *
 	 * @param mixed $value Raw value.
 	 *
@@ -192,10 +193,8 @@ trait Permissions {
 			return '';
 		}
 
-		$value = wp_unslash( (string) $value );
-
 		// Strip control characters (including NUL) but keep everything else.
-		return (string) preg_replace( '/[\x00-\x1F\x7F]/u', '', $value );
+		return (string) preg_replace( '/[\x00-\x1F\x7F]/u', '', (string) $value );
 	}
 
 	/**

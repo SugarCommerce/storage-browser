@@ -211,6 +211,17 @@ final class ControllerTest extends TestCase {
 		$this->assertInstanceOf( WP_Error::class, $controller->rest_bucket_permission_check( $request ) );
 	}
 
+	/**
+	 * A key is the one that was sent. Windows writes `packs\kit.zip`, and
+	 * deleting that must not delete `packskit.zip`.
+	 */
+	public function test_a_key_is_taken_as_it_was_sent(): void {
+		$controller = $this->controller();
+
+		$this->assertSame( 'packs\\kit.zip', $controller->rest_sanitize_object_key( 'packs\\kit.zip' ) );
+		$this->assertSame( 'Don\'t "Stop" [é].zip', $controller->rest_sanitize_object_key( "Don't \"Stop\" [é].zip\n" ) );
+	}
+
 	public function test_bucket_permission_check_rejects_a_malformed_bucket_name(): void {
 		$controller = $this->controller();
 		$request    = new WP_REST_Request();
