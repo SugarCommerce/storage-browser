@@ -48,6 +48,13 @@ trait UploadRoutes {
 		$key       = (string) $request['key'];
 		$size      = (int) $request['size'];
 		$owner     = get_current_user_id();
+		$refused   = $this->client->refused_type( $key );
+
+		// As for a file sent in one go, whose link is not made either.
+		if ( null !== $refused ) {
+			return $refused;
+		}
+
 		$multipart = $this->multipart( $bucket );
 		$upload    = $multipart->match( $key, $size, (string) $request['fingerprint'], $owner );
 		$resumed   = null !== $upload;

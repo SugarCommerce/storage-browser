@@ -62,21 +62,40 @@ trait Links {
 	 * @since 1.0.0
 	 */
 	public function get_presigned_upload_url( string $bucket, string $object_key, int $expires = 15 ): string|WP_Error {
-		$filename = Filename::basename( $object_key );
+		$refused = $this->refused_type( $object_key );
 
-		if ( ! Mime::is_allowed( $filename, $this->get_context() ) ) {
-			return new WP_Error(
-				'invalid_file_type',
-				sprintf(
-					/* translators: %s: file extension */
-					__( 'File type ".%s" is not allowed for upload', 'sugarcommerce' ),
-					Filename::extension( $filename )
-				),
-				[ 'status' => 400 ]
-			);
+		if ( null !== $refused ) {
+			return $refused;
 		}
 
 		return $this->presign( Method::PUT, $bucket, $object_key, $expires );
+	}
+
+	/**
+	 * Why a file may not be uploaded under a key, by its type.
+	 *
+	 * @param string $object_key Object key.
+	 *
+	 * @return WP_Error|null `invalid_file_type`, or null for a type this
+	 *                       context may upload.
+	 * @since 1.0.0
+	 */
+	public function refused_type( string $object_key ): ?WP_Error {
+		$filename = Filename::basename( $object_key );
+
+		if ( Mime::is_allowed( $filename, $this->get_context() ) ) {
+			return null;
+		}
+
+		return new WP_Error(
+			'invalid_file_type',
+			sprintf(
+				/* translators: %s: file extension */
+				__( 'File type ".%s" is not allowed for upload', 'sugarcommerce' ),
+				Filename::extension( $filename )
+			),
+			[ 'status' => 400 ]
+		);
 	}
 
 	/**

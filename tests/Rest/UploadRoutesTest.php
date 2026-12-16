@@ -126,6 +126,19 @@ final class UploadRoutesTest extends TestCase {
 	}
 
 	/**
+	 * A type that may not be uploaded is refused however large the file is.
+	 */
+	public function test_a_type_that_is_not_allowed_is_refused_in_parts_too(): void {
+		$refused = $this->answer( $this->controller()->rest_start_upload( $this->request( [
+			'key'  => 'packs/installer.exe',
+			'size' => 100 * self::MB,
+		] ) ) );
+
+		$this->assertSame( 400, $refused['status'] );
+		$this->assertSame( 'invalid_file_type', $refused['code'] );
+	}
+
+	/**
 	 * The same file dropped again picks up where storage says it stopped.
 	 */
 	public function test_the_same_file_resumes(): void {
@@ -170,7 +183,7 @@ final class UploadRoutesTest extends TestCase {
 	 * Completing early says which parts are missing, with a 409.
 	 */
 	public function test_completing_early_names_the_missing_parts(): void {
-		$start = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.bin', 'size' => 40 * self::MB ] ) ) );
+		$start = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.zip', 'size' => 40 * self::MB ] ) ) );
 		$done  = $this->answer( $this->controller()->rest_complete_upload( $this->request( [ 'id' => $start['data']['id'] ] ) ) );
 
 		$this->assertSame( 409, $done['status'] );
@@ -182,7 +195,7 @@ final class UploadRoutesTest extends TestCase {
 	 * Status reads storage's list of parts.
 	 */
 	public function test_status_reads_storage(): void {
-		$start = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.bin', 'size' => 40 * self::MB ] ) ) );
+		$start = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.zip', 'size' => 40 * self::MB ] ) ) );
 		$url   = (array) $this->answer( $this->controller()->rest_sign_upload_parts( $this->request( [ 'id' => $start['data']['id'], 'parts' => [ 1 ] ] ) ) )['data']['urls'];
 
 		$this->browser_put( $url[1], str_repeat( 'x', Multipart::PART_SIZE ) );
@@ -197,7 +210,7 @@ final class UploadRoutesTest extends TestCase {
 	 * Cancelling frees the parts, and the upload is then unknown.
 	 */
 	public function test_cancel(): void {
-		$start = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.bin', 'size' => 40 * self::MB ] ) ) );
+		$start = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.zip', 'size' => 40 * self::MB ] ) ) );
 		$abort = $this->answer( $this->controller()->rest_abort_upload( $this->request( [ 'id' => $start['data']['id'] ] ) ) );
 
 		$this->assertTrue( $abort['data']['aborted'] );
@@ -209,7 +222,7 @@ final class UploadRoutesTest extends TestCase {
 	 * Somebody else's upload cannot be signed, finished or cancelled.
 	 */
 	public function test_another_user_s_upload_is_refused(): void {
-		$start = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.bin', 'size' => 40 * self::MB ] ) ) );
+		$start = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.zip', 'size' => 40 * self::MB ] ) ) );
 
 		$GLOBALS['test_user_id'] = 2;
 
@@ -228,7 +241,7 @@ final class UploadRoutesTest extends TestCase {
 	public function test_a_storage_refusal_is_a_502(): void {
 		$this->s3->fail( static fn( $method, $key, $query ) => isset( $query['uploads'] ), FakeS3::error( 403, 'AccessDenied', 'Access Denied' ) );
 
-		$answer = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.bin', 'size' => 40 * self::MB ] ) ) );
+		$answer = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.zip', 'size' => 40 * self::MB ] ) ) );
 
 		$this->assertSame( 502, $answer['status'] );
 		$this->assertSame( 'Storage refused: Access Denied', $answer['message'] );
@@ -239,7 +252,7 @@ final class UploadRoutesTest extends TestCase {
 	 * A file larger than storage keeps is refused with a 400.
 	 */
 	public function test_a_file_too_large_is_a_400(): void {
-		$answer = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.bin', 'size' => Bucket::MAX_OBJECT_SIZE + 1 ] ) ) );
+		$answer = $this->answer( $this->controller()->rest_start_upload( $this->request( [ 'key' => 'a.zip', 'size' => Bucket::MAX_OBJECT_SIZE + 1 ] ) ) );
 
 		$this->assertSame( 400, $answer['status'] );
 		$this->assertSame( 's3_upload_size', $answer['code'] );
