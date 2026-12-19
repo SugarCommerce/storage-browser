@@ -20,13 +20,6 @@
   "repositories": [
     {
       "type": "path",
-      "url": "../dates",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
       "url": "../fields",
       "options": {
         "symlink": false
@@ -62,13 +55,6 @@
     },
     {
       "type": "path",
-      "url": "../security",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
       "url": "../storage",
       "options": {
         "symlink": false
@@ -84,6 +70,20 @@
     {
       "type": "path",
       "url": "../text",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../encryption",
+      "options": {
+        "symlink": false
+      }
+    },
+    {
+      "type": "path",
+      "url": "../media",
       "options": {
         "symlink": false
       }

@@ -222,6 +222,15 @@ if ( ! function_exists( '_e' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_strip_all_tags' ) ) {
+	// sugarcommerce/s3 reads a provider's error page through it.
+	function wp_strip_all_tags( $text, $remove_breaks = false ) {
+		$text = (string) preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', (string) $text );
+
+		return trim( strip_tags( $text ) );
+	}
+}
+
 if ( ! function_exists( 'esc_html' ) ) {
 	function esc_html( $text ) {
 		return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
