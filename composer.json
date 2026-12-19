@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/storage-browser",
-  "description": "A bucket browser for the WordPress admin: buckets, folders, search, uploads straight to storage in resumable parts with progress, rename, move and delete, a \"choose from your bucket\" picker for any field, and the daily clear-up of abandoned uploads. Built on sugarcommerce/s3.",
+  "description": "Browse, upload to and pick from a storage bucket in the WordPress admin.",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "homepage": "https://github.com/SugarCommerce/storage-browser",
